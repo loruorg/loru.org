@@ -53,7 +53,7 @@ export const projects: readonly Project[] = [
     summary: "Cookieless web analytics that counts AI crawlers and answer-engine visitors next to people.",
     facts: [
       ["Tracker", "under 3 KB gzipped, no cookies"],
-      ["Agents", "named by operator and purpose"],
+      ["Agents", "classified by operator and purpose"],
       ["Status", "pre-release"],
     ],
     site: "https://micaforge.com",

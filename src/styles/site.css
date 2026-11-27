@@ -192,8 +192,9 @@ ul {
 .index .role {
   display: block;
   grid-column: 1;
-  margin-top: 0.2rem;
-  font: 400 0.75rem/1.4 var(--mono);
+  margin-top: 0.15rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
   color: var(--ink-2);
 }
 
@@ -320,6 +321,10 @@ ul {
   vertical-align: baseline;
 }
 
+.register .id {
+  white-space: nowrap;
+}
+
 .register td:first-child {
   font: 560 1.0625rem/1.4 var(--sans);
 }
@@ -343,14 +348,7 @@ ul {
 }
 
 .colophon {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem 2rem;
   margin-top: 4.5rem;
-  font: 400 0.75rem/1.4 var(--mono);
-  color: var(--mute);
 }
 
 .colophon .wordmark {

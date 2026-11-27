@@ -61,7 +61,6 @@ const first = projects[0]!;
             </dl>
             <p class="links">
               <a href={p.site}>{host(p.site)}<Arrow /></a>
-              <a href={p.repo}>Source<Arrow /></a>
             </p>
           </section>
         ))}
@@ -84,7 +83,7 @@ const first = projects[0]!;
             {projects.map((p) => (
               <tr>
                 <td>{p.name}</td>
-                <td>{p.licence}</td>
+                <td>{p.licence.split(" or ").map((id, k) => <>{k > 0 && " or "}<span class="id">{id}</span></>)}</td>
                 <td><a href={p.repo}>{p.repo.replace("https://github.com/", "")}</a></td>
                 <td class="site"><a href={p.site}>{host(p.site)}</a></td>
               </tr>
@@ -94,7 +93,6 @@ const first = projects[0]!;
       </div>
       <div class="colophon">
         <a class="wordmark" href="/"><Mark />loru</a>
-        <a href={org}>github.com/loruorg</a>
       </div>
     </footer>
 

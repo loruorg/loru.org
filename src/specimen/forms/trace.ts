@@ -78,6 +78,7 @@ export const trace = (n: number): Form => {
 
   return {
     still: RECORD * 0.71,
+    dwell: PERIOD,
     reset() {},
     update(t: number, out: Targets) {
       const loop = Math.floor(t / PERIOD);

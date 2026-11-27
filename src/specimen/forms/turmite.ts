@@ -7,9 +7,9 @@ import { CELL, easeOut, hide, INK, MARK, MUTE, place, rotate, type Form, type Ta
 
 const GRID = 30;
 const SPAN = 1.6;
-const RATE = 140; // steps per second
-const WALK = 9;
-const PERIOD = 14;
+const RATE = 220; // steps per second
+const WALK = 5;
+const PERIOD = 10;
 
 // The T on its 14 x 14 unit grid: cells of 4 units, gaps of 1, round-ended head.
 const inT = (u: number, v: number): boolean => {
@@ -88,6 +88,7 @@ export const turmite = (n: number): Form => {
 
   return {
     still: WALK + 3,
+    dwell: PERIOD - 0.4,
     reset() {
       loop = -1;
     },

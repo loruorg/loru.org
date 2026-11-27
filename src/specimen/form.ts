@@ -25,6 +25,8 @@ export interface Form {
   reset(): void;
   /** The moment to show when motion is reduced. */
   readonly still: number;
+  /** Seconds the form needs to show its whole story once; the idle cycle waits this long. */
+  readonly dwell: number;
 }
 
 export const createTargets = (n: number): Targets => ({

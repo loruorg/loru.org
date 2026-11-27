@@ -45,6 +45,7 @@ const PERIOD = 8;
 const MATCH_FROM = 2.4;
 const MATCH_STEP = 0.2;
 const MATCH_UNTIL = 6.4;
+const FACE = 4.6; // the match is complete and faces the viewer
 
 interface Point {
   x: number;
@@ -118,12 +119,14 @@ export const molecule = (n: number): Form => {
   };
 
   return {
-    still: MATCH_UNTIL - 0.2,
+    still: FACE,
+    dwell: PERIOD,
     reset() {},
     update(t: number, out: Targets) {
       const lt = t % PERIOD;
-      const yaw = -0.5 + t * 0.32;
-      const pitch = 0.3 + 0.12 * Math.sin(t * 0.4);
+      // The molecule rocks about its axis and faces the viewer while the match is whole.
+      const yaw = 0.75 * Math.sin(((lt - FACE) / PERIOD) * Math.PI * 2);
+      const pitch = 0.22 + 0.1 * Math.sin(t * 0.4);
       for (let i = 0; i < n; i++) {
         const p = points[i];
         if (!p) {

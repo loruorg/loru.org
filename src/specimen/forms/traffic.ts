@@ -16,8 +16,8 @@ const PER_LANE = 34;
 const TRIP = 3.6;
 const REACH = 1.0; // far end of the lanes
 const FAN = 1.75; // lanes spread this much at the far end
-const PEOPLE = 12;
-const PEOPLE_PERIOD = 12;
+const PEOPLE = 14;
+const PEOPLE_PERIOD = 13;
 
 export const traffic = (n: number): Form => {
   const pitch = PAGE_H / (LINES.length * 2.2);
@@ -44,6 +44,7 @@ export const traffic = (n: number): Form => {
 
   return {
     still: 9,
+    dwell: 9,
     reset() {},
     update(t: number, out: Targets) {
       const yaw = -0.34 + 0.06 * Math.sin(t * 0.25);
@@ -66,7 +67,7 @@ export const traffic = (n: number): Form => {
         const y = fromY + (sy - fromY) * walk;
         const [rx, ry, rz] = rotate(x, y, 0.15 * (1 - walk), yaw, tilt);
         if (walk <= 0 || pt > PEOPLE_PERIOD - 0.5) hide(out, i++, rx, ry, rz);
-        else place(out, i++, rx, ry, rz, INK, 1.6);
+        else place(out, i++, rx, ry, rz, INK, 2.2);
       }
 
       // Agents: evenly spaced on each lane; in along the lane, out just below it.

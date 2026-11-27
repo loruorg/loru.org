@@ -41,6 +41,13 @@ Projects (name, site, one-line truth, licence):
 
 READMEs and live sites of the four projects. No customers, testimonials, star counts or adoption numbers. Do not invent any.
 
+Facts the site states, each from the project's README (checked 2026-11-28):
+
+- mossflux: Tanimoto threshold and kNN search; SMARTS with a VF2 matcher; 0.93 to 1.45 B molecules/s per thread (AVX2 znver3, synthetic 50M 256-bit rows).
+- mcpd: OpenTelemetry or six SDKs; records exact prompt, completion, latency and cost; one static Rust binary.
+- Micaforge: tracker under 3 KB gzipped, no cookies; agent traffic classified by operator and purpose; pre-release.
+- Turmite: 9 chains (Bitcoin, Monero, Ethereum, Base, Polygon, BNB Smart Chain, Tron, Solana, TON) with USDT and USDC where the chain has them; hosted checkout works without JavaScript; TypeScript SDK and WooCommerce plugin.
+
 ## Product Principles
 
 - Proof over claims: show what each project does, in its own numbers.

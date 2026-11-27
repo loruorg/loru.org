@@ -97,16 +97,15 @@ export class Specimen {
     this.resize();
   }
 
+  /** Seconds the form `id` needs to show its whole story once. */
+  dwell(id: string): number {
+    return this.slot(id)?.form.dwell ?? 0;
+  }
+
   /** Makes `id` the active form. The first call places the cells without flight. */
   show(id: string): void {
-    const factory = this.factories[id];
-    if (!factory) return;
-    if (this.current && this.slots.get(id) === this.current) return;
-    let slot = this.slots.get(id);
-    if (!slot) {
-      slot = { form: factory(this.n), targets: createTargets(this.n), since: 0 };
-      this.slots.set(id, slot);
-    }
+    const slot = this.slot(id);
+    if (!slot || slot === this.current) return;
     slot.form.reset();
     slot.since = this.clock;
 
@@ -135,6 +134,16 @@ export class Specimen {
       this.leaveAt[i] = this.clock + order * SPREAD;
     }
     this.lastLeave = this.clock + SPREAD;
+  }
+
+  private slot(id: string): Slot | undefined {
+    let slot = this.slots.get(id);
+    const factory = this.factories[id];
+    if (!slot && factory) {
+      slot = { form: factory(this.n), targets: createTargets(this.n), since: 0 };
+      this.slots.set(id, slot);
+    }
+    return slot;
   }
 
   start(): void {

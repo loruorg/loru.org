@@ -6,8 +6,7 @@ import { traffic } from "./forms/traffic";
 import { turmite } from "./forms/turmite";
 
 const FORMS: Record<string, FormFactory> = { field, mossflux: molecule, mcpd: trace, micaforge: traffic, turmite };
-const CYCLE_MS = 7000;
-const OPEN_MS = 500;
+const OPEN_MS = 900;
 
 /**
  * Wires the specimen to the page. The active project is the hovered or
@@ -51,14 +50,17 @@ export const mount = (): void => {
     canvas.setAttribute("aria-label", labels.get(active) ?? "");
   };
 
+  // Each specimen stays as long as its own story takes, then the next one comes.
   const restartCycle = () => {
-    clearInterval(timer);
+    clearTimeout(timer);
     if (still) return;
-    timer = window.setInterval(() => {
-      if (hovered || scrolled || !heroInView || document.hidden) return;
-      cycled = order[(order.indexOf(cycled) + 1) % order.length]!;
-      apply();
-    }, CYCLE_MS);
+    timer = window.setTimeout(() => {
+      if (!hovered && !scrolled && heroInView && !document.hidden) {
+        cycled = order[(order.indexOf(cycled) + 1) % order.length]!;
+        apply();
+      }
+      restartCycle();
+    }, Math.max(4, specimen.dwell(cycled)) * 1000);
   };
 
   for (const entry of entries) {
@@ -67,6 +69,7 @@ export const mount = (): void => {
       hovered = id;
       cycled = id;
       apply();
+      restartCycle();
     };
     const leave = () => {
       hovered = null;
@@ -101,10 +104,14 @@ export const mount = (): void => {
     }
   }, { passive: true });
 
+  // The pointer tilts and pushes the specimen only while it is over the canvas.
   addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
     const r = canvas.getBoundingClientRect();
-    specimen.point(e.clientX - r.left, e.clientY - r.top);
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+    if (x >= 0 && y >= 0 && x <= r.width && y <= r.height) specimen.point(x, y);
+    else specimen.point(null, null);
   }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => specimen.point(null, null));
 
