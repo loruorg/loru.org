@@ -1,0 +1,12 @@
+// loru.org: static Astro build on Cloudflare Workers static assets.
+// A push to main deploys it (.github/workflows/deploy.yml).
+{
+  "name": "loru-org",
+  "account_id": "3d80ae95892c48544332461606e57446",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "routes": [
+    { "pattern": "loru.org", "custom_domain": true },
+    { "pattern": "www.loru.org", "custom_domain": true }
+  ]
+}
