@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T23:37:34Z",
+  "title": "Design System: loru",
+  "extensions": {
+    "colorMeta": {
+      "mark": {
+        "role": "primary",
+        "displayName": "Specimen Red",
+        "canonical": "#e23a1e",
+        "tonalRamp": [
+          "#170604",
+          "#4b0600",
+          "#7c1201",
+          "#b31d01",
+          "#e43c20",
+          "#fe755c",
+          "#feb4a4",
+          "#ffe9e4"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Gallery Grey",
+        "canonical": "#e4e5e1",
+        "tonalRamp": [
+          "#0b0b09",
+          "#252522",
+          "#42423f",
+          "#61625e",
+          "#82837f",
+          "#a4a5a2",
+          "#c9cac6",
+          "#eeefeb"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Label Paper",
+        "canonical": "#f5f5f2",
+        "tonalRamp": [
+          "#0b0b09",
+          "#252523",
+          "#424240",
+          "#61615f",
+          "#828280",
+          "#a5a5a2",
+          "#c9c9c6",
+          "#efefec"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Drawer Ink",
+        "canonical": "#131413",
+        "tonalRamp": [
+          "#0a0b0a",
+          "#242524",
+          "#414241",
+          "#606260",
+          "#818381",
+          "#a4a5a4",
+          "#c8c9c8",
+          "#edefed"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#565955",
+        "tonalRamp": [
+          "#0a0c09",
+          "#232622",
+          "#40433f",
+          "#5f625e",
+          "#80837f",
+          "#a3a6a2",
+          "#c7cac6",
+          "#ecf0eb"
+        ]
+      },
+      "mute": {
+        "role": "neutral",
+        "displayName": "Pewter",
+        "canonical": "#a8aba6",
+        "tonalRamp": [
+          "#0a0c09",
+          "#242622",
+          "#40433f",
+          "#5f625e",
+          "#80837f",
+          "#a3a6a1",
+          "#c7cac5",
+          "#ecf0ea"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero headline only. Balanced wrap."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Project names on plates and the not-found headline."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project names in the index."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "\"loru\" beside the mark."
+      },
+      "body-large": {
+        "displayName": "Body Large",
+        "purpose": "The one-sentence plate summary. Maximum 34ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text and the hero line (maximum 34ch)."
+      },
+      "name-small": {
+        "displayName": "Name Small",
+        "purpose": "Project names in the register."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "The one-fact role under each index name."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Plate facts, the GitHub handle and the register. Register rows use line-height 1.4."
+      },
+      "label-link": {
+        "displayName": "Label Link",
+        "purpose": "The site link on each plate."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one curve for every CSS state change (token --out)."
+      },
+      {
+        "name": "link-underline",
+        "value": "0.3s",
+        "purpose": "Underline colour change on link hover."
+      },
+      {
+        "name": "arrow-fade",
+        "value": "0.35s",
+        "purpose": "Index arrow opacity, 0 to 1, when an entry becomes active."
+      },
+      {
+        "name": "name-colour",
+        "value": "0.45s",
+        "purpose": "Index name from graphite to ink when active."
+      },
+      {
+        "name": "tick-and-arrow-move",
+        "value": "0.5s",
+        "purpose": "Red tick scales 0 to 1; arrow moves from (-0.4rem, 0.4rem) to rest."
+      },
+      {
+        "name": "specimen-opening",
+        "value": "900ms",
+        "purpose": "The pewter field shows before the first form assembles."
+      },
+      {
+        "name": "specimen-stagger",
+        "value": "0.6s",
+        "purpose": "Cells leave in a left-to-right sweep: 75% by position, 25% fixed per-cell jitter."
+      },
+      {
+        "name": "specimen-spring",
+        "value": "stiffness 70-122 per cell, damping ratio 0.74",
+        "purpose": "Each cell springs to its target; varied stiffness keeps the flight loose."
+      },
+      {
+        "name": "specimen-swirl",
+        "value": "amplitude 9, sin/cos field",
+        "purpose": "Bends paths while a cell is far from its target, so cells arc."
+      },
+      {
+        "name": "specimen-size",
+        "value": "exponential, rate 9/s",
+        "purpose": "Cell size eases to the target size."
+      },
+      {
+        "name": "specimen-tilt",
+        "value": "yaw <= 0.32 rad, pitch <= 0.2 rad, rate 3/s",
+        "purpose": "Mouse over the canvas only; eases back to 0 when the pointer leaves."
+      },
+      {
+        "name": "specimen-repel",
+        "value": "84px radius, 26px push",
+        "purpose": "Mouse pushes nearby cells aside; eased each frame."
+      },
+      {
+        "name": "specimen-dwell",
+        "value": "mossflux 8s, mcpd 7s, Micaforge 9s, Turmite 9.6s; minimum 4s",
+        "purpose": "Idle cycle in the hero: each form stays for its own story."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition-duration 0.01ms; specimen still frames",
+        "purpose": "No loop, opening or cycle; each form draws its still moment and changes snap."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "register-narrow",
+        "value": "max-width: 40rem"
+      },
+      {
+        "name": "wide",
+        "value": "min-width: 60rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Wordmark",
+      "kind": "custom",
+      "refersTo": "wordmark",
+      "description": "The loru mark (2 x 2 squares, the last one red) beside the word. Ink on the page, paper on the register.",
+      "html": "<a class=\"ds-wordmark\" href=\"#\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect width=\"7\" height=\"7\" fill=\"currentColor\"/><rect x=\"9\" width=\"7\" height=\"7\" fill=\"currentColor\"/><rect y=\"9\" width=\"7\" height=\"7\" fill=\"currentColor\"/><rect class=\"ds-red\" x=\"9\" y=\"9\" width=\"7\" height=\"7\"/></svg>loru</a>",
+      "css": ".ds-wordmark { color: var(--ink, #131413); } .ds-wordmark { display: inline-flex; align-items: center; gap: 0.55rem; color: inherit; font: 700 1.3rem/1 var(--sans, \"Schibsted Grotesk Variable\", ui-sans-serif, system-ui, sans-serif); text-decoration: none; } .ds-wordmark svg { width: 1.05rem; height: 1.05rem; } .ds-red { fill: var(--mark, #e23a1e); } .ds-wordmark:focus-visible { outline: 2px solid var(--mark, #e23a1e); outline-offset: 4px; border-radius: 1px; }"
+    },
+    {
+      "name": "Bar",
+      "kind": "nav",
+      "refersTo": "source-link",
+      "description": "Top bar: wordmark on the left, the GitHub handle in mono on the right. No underlines, no background of its own.",
+      "html": "<header class=\"ds-bar\"><a class=\"ds-wordmark\" href=\"#\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect width=\"7\" height=\"7\" fill=\"currentColor\"/><rect x=\"9\" width=\"7\" height=\"7\" fill=\"currentColor\"/><rect y=\"9\" width=\"7\" height=\"7\" fill=\"currentColor\"/><rect class=\"ds-red\" x=\"9\" y=\"9\" width=\"7\" height=\"7\"/></svg>loru</a><a class=\"ds-source\" href=\"#\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z\"/></svg>loruorg</a></header>",
+      "css": ".ds-bar { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem var(--gutter, clamp(1.25rem, 4vw, 3.5rem)); background: var(--ground, #e4e5e1); color: var(--ink, #131413); } .ds-wordmark { display: inline-flex; align-items: center; gap: 0.55rem; color: inherit; font: 700 1.3rem/1 var(--sans, \"Schibsted Grotesk Variable\", ui-sans-serif, system-ui, sans-serif); text-decoration: none; } .ds-wordmark svg { width: 1.05rem; height: 1.05rem; } .ds-red { fill: var(--mark, #e23a1e); } .ds-wordmark:focus-visible { outline: 2px solid var(--mark, #e23a1e); outline-offset: 4px; border-radius: 1px; } .ds-source { display: inline-flex; align-items: center; gap: 0.5rem; color: inherit; font: 400 0.75rem/1 var(--mono, \"Martian Mono Variable\", ui-monospace, \"SF Mono\", Menlo, monospace); text-decoration: none; } .ds-source svg { width: 1rem; height: 1rem; } .ds-source:focus-visible { outline: 2px solid var(--mark, #e23a1e); outline-offset: 4px; border-radius: 1px; }"
+    },
+    {
+      "name": "Index Entry",
+      "kind": "nav",
+      "refersTo": "index-entry",
+      "description": "One project in the hero index. Resting names are dim; the active one turns ink, shows its arrow and gets a red tick that hangs in the gutter.",
+      "html": "<ul class=\"ds-index\"><li><a class=\"ds-entry\" href=\"#\" data-active><span class=\"ds-tick\" aria-hidden=\"true\"></span><span class=\"ds-name\">mossflux</span><span class=\"ds-role\">Exact molecular search</span><svg class=\"ds-arrow\" viewBox=\"0 0 12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M3 9 9 3M4 3h5v5\" stroke-linecap=\"square\"/></svg></a></li><li><a class=\"ds-entry\" href=\"#\"><span class=\"ds-tick\" aria-hidden=\"true\"></span><span class=\"ds-name\">mcpd</span><span class=\"ds-role\">Agent observability</span><svg class=\"ds-arrow\" viewBox=\"0 0 12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M3 9 9 3M4 3h5v5\" stroke-linecap=\"square\"/></svg></a></li><li><a class=\"ds-entry\" href=\"#\"><span class=\"ds-tick\" aria-hidden=\"true\"></span><span class=\"ds-name\">Turmite</span><span class=\"ds-role\">Self-hosted crypto payments</span><svg class=\"ds-arrow\" viewBox=\"0 0 12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M3 9 9 3M4 3h5v5\" stroke-linecap=\"square\"/></svg></a></li></ul>",
+      "css": ".ds-index { list-style: none; margin: 0; padding: 1.5rem var(--gutter, clamp(1.25rem, 4vw, 3.5rem)); max-width: 28rem; background: var(--ground, #e4e5e1); color: var(--ink, #131413); font-family: var(--sans, \"Schibsted Grotesk Variable\", ui-sans-serif, system-ui, sans-serif); } .ds-entry { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: 0.4rem 0; color: inherit; text-decoration: none; } .ds-entry:focus-visible { outline: 2px solid var(--mark, #e23a1e); outline-offset: 4px; border-radius: 1px; } .ds-tick { position: absolute; left: calc(var(--gutter, clamp(1.25rem, 4vw, 3.5rem)) * -0.62); top: 1.05rem; width: 0.55rem; height: 0.55rem; background: var(--mark, #e23a1e); transform: scale(0); transition: transform 0.5s var(--out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-name { font-size: 1.5rem; font-weight: 560; line-height: 1.15; color: var(--ink-2, #565955); transition: color 0.45s var(--out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-role { display: block; grid-column: 1; margin-top: 0.15rem; font-size: 0.875rem; line-height: 1.4; color: var(--ink-2, #565955); } .ds-arrow { grid-row: 1; grid-column: 2; width: 0.9rem; height: 0.9rem; opacity: 0; transform: translate(-0.4rem, 0.4rem); transition: opacity 0.35s var(--out, cubic-bezier(0.16, 1, 0.3, 1)), transform 0.5s var(--out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-entry:is([data-active], :hover, :focus-visible) .ds-name { color: var(--ink, #131413); } .ds-entry:is([data-active], :hover, :focus-visible) .ds-arrow { opacity: 1; transform: none; } .ds-entry:is([data-active], :hover, :focus-visible) .ds-tick { transform: scale(1); } .ds-index:has(.ds-entry:is(:hover, :focus-visible)) .ds-entry:not(:hover, :focus-visible) .ds-name { color: var(--ink-2, #565955); } .ds-index:has(.ds-entry:is(:hover, :focus-visible)) .ds-entry:not(:hover, :focus-visible) .ds-arrow { opacity: 0; transform: translate(-0.4rem, 0.4rem); } .ds-index:has(.ds-entry:is(:hover, :focus-visible)) .ds-entry:not(:hover, :focus-visible) .ds-tick { transform: scale(0); }"
+    },
+    {
+      "name": "Plate",
+      "kind": "card",
+      "refersTo": "plate-summary",
+      "description": "One section per project: headline with a hanging red tick when active, one-sentence summary, mono facts, and the site link. No box around it.",
+      "html": "<section class=\"ds-plate\" data-active><h2><span class=\"ds-tick\" aria-hidden=\"true\"></span>mcpd</h2><p class=\"ds-summary\">Records every model call, tool call and retrieval of any agent, in any framework or language.</p><dl class=\"ds-facts\"><dt>Input</dt><dd>OpenTelemetry or six SDKs</dd><dt>Records</dt><dd>prompts, completions, latency, cost</dd><dt>Ships as</dt><dd>one static Rust binary</dd></dl><p class=\"ds-links\"><a href=\"#\">mcpd.sh<svg class=\"ds-arrow\" viewBox=\"0 0 12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M3 9 9 3M4 3h5v5\" stroke-linecap=\"square\"/></svg></a></p></section>",
+      "css": ".ds-plate { display: grid; gap: 1.5rem; padding: 3.5rem var(--gutter, clamp(1.25rem, 4vw, 3.5rem)); background: var(--ground, #e4e5e1); color: var(--ink, #131413); font-family: var(--sans, \"Schibsted Grotesk Variable\", ui-sans-serif, system-ui, sans-serif); } .ds-plate h2 { position: relative; margin: 0; font-size: clamp(2rem, 1.3rem + 2.2vw, 3.25rem); font-weight: 640; line-height: 1; } .ds-tick { position: absolute; left: calc(var(--gutter, clamp(1.25rem, 4vw, 3.5rem)) * -0.62); top: calc(50% - 0.3rem); width: 0.6rem; height: 0.6rem; background: var(--mark, #e23a1e); transform: scale(0); transition: transform 0.5s var(--out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-plate[data-active] .ds-tick { transform: scale(1); } .ds-summary { margin: 0; max-width: 34ch; font-size: 1.1875rem; line-height: 1.45; } .ds-facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.6rem 1.5rem; margin: 0; font: 400 0.75rem/1.5 var(--mono, \"Martian Mono Variable\", ui-monospace, \"SF Mono\", Menlo, monospace); } .ds-facts dt { color: var(--ink-2, #565955); } .ds-facts dd { margin: 0; } .ds-links { margin: 0; font: 400 0.8125rem/1.4 var(--mono, \"Martian Mono Variable\", ui-monospace, \"SF Mono\", Menlo, monospace); } .ds-links a { display: inline-flex; align-items: center; gap: 0.45rem; } .ds-links a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.24em; text-decoration-color: var(--mute, #a8aba6); transition: text-decoration-color 0.3s var(--out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-links a:hover { text-decoration-color: currentColor; } .ds-links a:focus-visible { outline: 2px solid var(--mark, #e23a1e); outline-offset: 4px; border-radius: 1px; } .ds-arrow { width: 0.7rem; height: 0.7rem; }"
+    },
+    {
+      "name": "Register",
+      "kind": "card",
+      "refersTo": "register",
+      "description": "The dense closing record on an ink band: project, licence and source in mono, names in the grotesk, no lines between rows, then the wordmark in paper.",
+      "html": "<footer class=\"ds-register\"><table><thead><tr><th scope=\"col\">Project</th><th scope=\"col\">Licence</th><th scope=\"col\">Source</th></tr></thead><tbody><tr><td>mossflux</td><td><span class=\"ds-id\">MIT</span> or <span class=\"ds-id\">Apache-2.0</span></td><td><a href=\"#\">loruorg/mossflux</a></td></tr><tr><td>mcpd</td><td><span class=\"ds-id\">Apache-2.0</span></td><td><a href=\"#\">loruorg/mcpd</a></td></tr><tr><td>Turmite</td><td><span class=\"ds-id\">MIT</span></td><td><a href=\"#\">loruorg/turmite</a></td></tr></tbody></table><div class=\"ds-colophon\"><a class=\"ds-wordmark\" href=\"#\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect width=\"7\" height=\"7\" fill=\"currentColor\"/><rect x=\"9\" width=\"7\" height=\"7\" fill=\"currentColor\"/><rect y=\"9\" width=\"7\" height=\"7\" fill=\"currentColor\"/><rect class=\"ds-red\" x=\"9\" y=\"9\" width=\"7\" height=\"7\"/></svg>loru</a></div></footer>",
+      "css": ".ds-register { padding: 4.5rem var(--gutter, clamp(1.25rem, 4vw, 3.5rem)) 2.5rem; background: var(--ink, #131413); color: var(--paper, #f5f5f2); } .ds-register table { width: 100%; border-collapse: collapse; font: 400 0.75rem/1.4 var(--mono, \"Martian Mono Variable\", ui-monospace, \"SF Mono\", Menlo, monospace); } .ds-register th { padding: 0 1rem 1rem 0; font-weight: 400; text-align: left; color: var(--mute, #a8aba6); } .ds-register td { padding: 0.45rem 1rem 0.45rem 0; vertical-align: baseline; } .ds-register td:first-child { font: 560 1.0625rem/1.4 var(--sans, \"Schibsted Grotesk Variable\", ui-sans-serif, system-ui, sans-serif); } .ds-id { white-space: nowrap; } .ds-register td a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.24em; text-decoration-color: var(--ink-2, #565955); transition: text-decoration-color 0.3s var(--out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-register td a:hover { text-decoration-color: currentColor; } .ds-register td a:focus-visible { outline: 2px solid var(--mark, #e23a1e); outline-offset: 4px; border-radius: 1px; } .ds-colophon { margin-top: 4.5rem; } .ds-wordmark { display: inline-flex; align-items: center; gap: 0.55rem; color: inherit; font: 700 1.3rem/1 var(--sans, \"Schibsted Grotesk Variable\", ui-sans-serif, system-ui, sans-serif); text-decoration: none; } .ds-wordmark svg { width: 1.05rem; height: 1.05rem; } .ds-red { fill: var(--mark, #e23a1e); } .ds-wordmark:focus-visible { outline: 2px solid var(--mark, #e23a1e); outline-offset: 4px; border-radius: 1px; }"
+    },
+    {
+      "name": "Specimen Case",
+      "kind": "custom",
+      "refersTo": "specimen-case",
+      "description": "The paper case that holds the canvas specimen. Shown as a still frame of the Turmite walk: pewter lattice, ink cells, the red ant.",
+      "html": "<div class=\"ds-case\"><svg viewBox=\"0 0 30 15\" role=\"img\" aria-label=\"A turmite walks a grid and turns cells black.\"><path class=\"ds-mute\" d=\"M1.306 1.306h0.387v0.387h-0.387zM3.306 1.306h0.387v0.387h-0.387zM5.306 1.306h0.387v0.387h-0.387zM7.306 1.306h0.387v0.387h-0.387zM9.306 1.306h0.387v0.387h-0.387zM11.306 1.306h0.387v0.387h-0.387zM13.306 1.306h0.387v0.387h-0.387zM15.306 1.306h0.387v0.387h-0.387zM17.306 1.306h0.387v0.387h-0.387zM19.306 1.306h0.387v0.387h-0.387zM21.306 1.306h0.387v0.387h-0.387zM23.306 1.306h0.387v0.387h-0.387zM25.306 1.306h0.387v0.387h-0.387zM27.306 1.306h0.387v0.387h-0.387zM29.306 1.306h0.387v0.387h-0.387zM1.306 3.306h0.387v0.387h-0.387zM3.306 3.306h0.387v0.387h-0.387zM5.306 3.306h0.387v0.387h-0.387zM7.306 3.306h0.387v0.387h-0.387zM9.306 3.306h0.387v0.387h-0.387zM11.306 3.306h0.387v0.387h-0.387zM13.306 3.306h0.387v0.387h-0.387zM15.306 3.306h0.387v0.387h-0.387zM17.306 3.306h0.387v0.387h-0.387zM19.306 3.306h0.387v0.387h-0.387zM21.306 3.306h0.387v0.387h-0.387zM23.306 3.306h0.387v0.387h-0.387zM25.306 3.306h0.387v0.387h-0.387zM27.306 3.306h0.387v0.387h-0.387zM29.306 3.306h0.387v0.387h-0.387zM1.306 5.306h0.387v0.387h-0.387zM3.306 5.306h0.387v0.387h-0.387zM5.306 5.306h0.387v0.387h-0.387zM7.306 5.306h0.387v0.387h-0.387zM9.306 5.306h0.387v0.387h-0.387zM11.306 5.306h0.387v0.387h-0.387zM13.306 5.306h0.387v0.387h-0.387zM15.306 5.306h0.387v0.387h-0.387zM17.306 5.306h0.387v0.387h-0.387zM19.306 5.306h0.387v0.387h-0.387zM21.306 5.306h0.387v0.387h-0.387zM23.306 5.306h0.387v0.387h-0.387zM25.306 5.306h0.387v0.387h-0.387zM27.306 5.306h0.387v0.387h-0.387zM29.306 5.306h0.387v0.387h-0.387zM1.306 7.306h0.387v0.387h-0.387zM3.306 7.306h0.387v0.387h-0.387zM5.306 7.306h0.387v0.387h-0.387zM7.306 7.306h0.387v0.387h-0.387zM9.306 7.306h0.387v0.387h-0.387zM11.306 7.306h0.387v0.387h-0.387zM13.306 7.306h0.387v0.387h-0.387zM15.306 7.306h0.387v0.387h-0.387zM17.306 7.306h0.387v0.387h-0.387zM19.306 7.306h0.387v0.387h-0.387zM21.306 7.306h0.387v0.387h-0.387zM23.306 7.306h0.387v0.387h-0.387zM25.306 7.306h0.387v0.387h-0.387zM27.306 7.306h0.387v0.387h-0.387zM29.306 7.306h0.387v0.387h-0.387zM1.306 9.306h0.387v0.387h-0.387zM3.306 9.306h0.387v0.387h-0.387zM5.306 9.306h0.387v0.387h-0.387zM7.306 9.306h0.387v0.387h-0.387zM9.306 9.306h0.387v0.387h-0.387zM11.306 9.306h0.387v0.387h-0.387zM13.306 9.306h0.387v0.387h-0.387zM15.306 9.306h0.387v0.387h-0.387zM17.306 9.306h0.387v0.387h-0.387zM19.306 9.306h0.387v0.387h-0.387zM21.306 9.306h0.387v0.387h-0.387zM23.306 9.306h0.387v0.387h-0.387zM25.306 9.306h0.387v0.387h-0.387zM27.306 9.306h0.387v0.387h-0.387zM29.306 9.306h0.387v0.387h-0.387zM1.306 11.306h0.387v0.387h-0.387zM3.306 11.306h0.387v0.387h-0.387zM5.306 11.306h0.387v0.387h-0.387zM7.306 11.306h0.387v0.387h-0.387zM9.306 11.306h0.387v0.387h-0.387zM11.306 11.306h0.387v0.387h-0.387zM13.306 11.306h0.387v0.387h-0.387zM15.306 11.306h0.387v0.387h-0.387zM17.306 11.306h0.387v0.387h-0.387zM19.306 11.306h0.387v0.387h-0.387zM21.306 11.306h0.387v0.387h-0.387zM23.306 11.306h0.387v0.387h-0.387zM25.306 11.306h0.387v0.387h-0.387zM27.306 11.306h0.387v0.387h-0.387zM29.306 11.306h0.387v0.387h-0.387zM1.306 13.306h0.387v0.387h-0.387zM3.306 13.306h0.387v0.387h-0.387zM5.306 13.306h0.387v0.387h-0.387zM7.306 13.306h0.387v0.387h-0.387zM9.306 13.306h0.387v0.387h-0.387zM11.306 13.306h0.387v0.387h-0.387zM13.306 13.306h0.387v0.387h-0.387zM15.306 13.306h0.387v0.387h-0.387zM17.306 13.306h0.387v0.387h-0.387zM19.306 13.306h0.387v0.387h-0.387zM21.306 13.306h0.387v0.387h-0.387zM23.306 13.306h0.387v0.387h-0.387zM25.306 13.306h0.387v0.387h-0.387zM27.306 13.306h0.387v0.387h-0.387zM29.306 13.306h0.387v0.387h-0.387z\"/><path class=\"ds-ink\" d=\"M11.07 1.07h0.86v0.86h-0.86zM12.07 1.07h0.86v0.86h-0.86zM17.07 1.07h0.86v0.86h-0.86zM18.07 1.07h0.86v0.86h-0.86zM10.07 2.07h0.86v0.86h-0.86zM13.07 2.07h0.86v0.86h-0.86zM18.07 2.07h0.86v0.86h-0.86zM19.07 2.07h0.86v0.86h-0.86zM9.07 3.07h0.86v0.86h-0.86zM10.07 3.07h0.86v0.86h-0.86zM11.07 3.07h0.86v0.86h-0.86zM17.07 3.07h0.86v0.86h-0.86zM18.07 3.07h0.86v0.86h-0.86zM20.07 3.07h0.86v0.86h-0.86zM9.07 4.07h0.86v0.86h-0.86zM11.07 4.07h0.86v0.86h-0.86zM12.07 4.07h0.86v0.86h-0.86zM13.07 4.07h0.86v0.86h-0.86zM14.07 4.07h0.86v0.86h-0.86zM15.07 4.07h0.86v0.86h-0.86zM16.07 4.07h0.86v0.86h-0.86zM20.07 4.07h0.86v0.86h-0.86zM16.07 5.07h0.86v0.86h-0.86zM17.07 5.07h0.86v0.86h-0.86zM11.07 6.07h0.86v0.86h-0.86zM12.07 6.07h0.86v0.86h-0.86zM15.07 6.07h0.86v0.86h-0.86zM19.07 6.07h0.86v0.86h-0.86zM12.07 7.07h0.86v0.86h-0.86zM14.07 7.07h0.86v0.86h-0.86zM16.07 7.07h0.86v0.86h-0.86zM19.07 7.07h0.86v0.86h-0.86zM12.07 8.07h0.86v0.86h-0.86zM15.07 8.07h0.86v0.86h-0.86zM17.07 8.07h0.86v0.86h-0.86zM18.07 8.07h0.86v0.86h-0.86zM11.07 9.07h0.86v0.86h-0.86zM14.07 9.07h0.86v0.86h-0.86zM10.07 10.07h0.86v0.86h-0.86zM14.07 10.07h0.86v0.86h-0.86zM15.07 10.07h0.86v0.86h-0.86zM16.07 10.07h0.86v0.86h-0.86zM17.07 10.07h0.86v0.86h-0.86zM18.07 10.07h0.86v0.86h-0.86zM19.07 10.07h0.86v0.86h-0.86zM21.07 10.07h0.86v0.86h-0.86zM10.07 11.07h0.86v0.86h-0.86zM12.07 11.07h0.86v0.86h-0.86zM13.07 11.07h0.86v0.86h-0.86zM19.07 11.07h0.86v0.86h-0.86zM20.07 11.07h0.86v0.86h-0.86zM21.07 11.07h0.86v0.86h-0.86zM11.07 12.07h0.86v0.86h-0.86zM12.07 12.07h0.86v0.86h-0.86zM17.07 12.07h0.86v0.86h-0.86zM20.07 12.07h0.86v0.86h-0.86zM12.07 13.07h0.86v0.86h-0.86zM13.07 13.07h0.86v0.86h-0.86zM18.07 13.07h0.86v0.86h-0.86zM19.07 13.07h0.86v0.86h-0.86z\"/><rect class=\"ds-live\" x=\"15.07\" y=\"5.07\" width=\"0.86\" height=\"0.86\"/></svg></div>",
+      "css": ".ds-case { padding: 2rem; background: var(--paper, #f5f5f2); } .ds-case svg { display: block; width: 100%; height: auto; } .ds-mute { fill: var(--mute, #a8aba6); } .ds-ink { fill: var(--ink, #131413); } .ds-live { fill: var(--mark, #e23a1e); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Specimen Drawer",
+    "overview": "loru.org is open storage for the Library of Open Reusable Utilities. One specimen of square cells changes into the working mechanism of each project: a molecule search, an agent trace, page traffic and a turmite walk. The page around it is quiet. It has a gallery-grey ground, a white case for the specimen, near-black text and one red mark.\n\nDensity is low on the text side and high in the specimen and in the register at the foot. Copy is minimal. Each line states a fact. Proof comes from the specimen and from the numbers of each project.\n\nThe page has no cards, tags, pills, borders, dividers, shadows, gradients, glass, italics or section numbers. Position, weight and the specimen give the structure.",
+    "keyCharacteristics": [
+      "Six colours. One of them is red.",
+      "Two variable faces at zero tracking: a grotesk for words, a mono for data.",
+      "Square cells are the only particle and the only shape.",
+      "The specimen stays in view for the full page.",
+      "One project is active at a time. A red square marks it.",
+      "A dense ink register closes the page."
+    ],
+    "rules": [
+      {
+        "name": "The One Red Rule",
+        "body": "Red has one meaning: what is active or live now. It never colours text and never fills a page surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Six Inks Rule",
+        "body": "The six tokens are the full palette. Do not add tints, shades, gradients or partial opacity.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mute Is Not Text Rule",
+        "body": "Pewter has 1.84:1 contrast on ground, so it never sets text on ground or paper. Graphite (5.61:1 on ground) is the lightest text tone there. Pewter is text only on the ink register (7.95:1).",
+        "section": "colors"
+      },
+      {
+        "name": "The Zero Tracking Rule",
+        "body": "Letter-spacing is 0 at every size. No negative tracking and no tracked capitals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Data In Mono Rule",
+        "body": "Facts, licences, repository paths, host names and the GitHub handle use Martian Mono. Names, headlines and sentences use Schibsted Grotesk.",
+        "section": "typography"
+      },
+      {
+        "name": "The Upright Rule",
+        "body": "No italics. Emphasis comes from weight (640 for headlines, 560 for names) or from ink against graphite.",
+        "section": "typography"
+      },
+      {
+        "name": "The Held Specimen Rule",
+        "body": "The specimen never scrolls away. It is a sticky case on wide screens and a sticky band on phones. Only the register moves over it.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Page Rule",
+        "body": "No shadows, blurs or glass on the page. Depth is the specimen's job.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Rule",
+        "body": "Radius is 0. A new form uses square cells, never circles or strokes.",
+        "section": "shapes"
+      },
+      {
+        "name": "The No-Line Rule",
+        "body": "No borders, dividers or rules. Use space, tone and weight to separate things.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Shared Cells Rule",
+        "body": "Every form uses the same pool of cells and the same three tones. A new form gives the cells new targets. It never adds a new particle, colour or line.",
+        "section": "components"
+      },
+      {
+        "name": "The Still Frame Rule",
+        "body": "Every form has a still moment that tells its full story without motion, and a dwell time for the idle cycle.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do use only the six colour tokens, at full strength.",
+      "Do set all text at letter-spacing 0.",
+      "Do mark the one active project with a square red tick that hangs in the gutter (0.55rem in the index, 0.6rem on a plate).",
+      "Do set data (facts, licences, repository paths, host names) in Martian Mono.",
+      "Do build each new specimen form from the shared square cells and the three tones, with a still frame and a dwell time.",
+      "Do keep the specimen in view: a sticky case at 60rem and up, a sticky 40svh band below.",
+      "Do write minimal copy. Use few words. Each one states a fact.",
+      "Do show the focus ring in mark red (2px, 4px offset) on every focusable element."
+    ],
+    "donts": [
+      "Don't use tags, pills, chips or badges.",
+      "Don't use italics.",
+      "Don't use negative letter-spacing.",
+      "Don't draw dividers, rules or lines between items. Link underlines, the arrow and the focus ring are the only lines.",
+      "Don't put content in bordered or shadowed boxes or cards.",
+      "Don't number sections.",
+      "Don't add colours, tints, shades or opacity variants. Change opacity only to show or hide a full element, as the index arrow does.",
+      "Don't use mark red for text or for a large fill.",
+      "Don't round corners.",
+      "Don't let the pointer tilt the specimen outside the canvas, or on touch.",
+      "Don't state or imply how many people are behind loru. No \"solo\", no team size."
+    ]
+  }
+}
