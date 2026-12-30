@@ -10,7 +10,7 @@ import { join } from "node:path";
 import { create, type Font } from "fontkit";
 import sharp from "sharp";
 import { cssTransform, L, PIECE, PIECE_SMALL, poses, size, svgTransform, UNIT, type Figure, type Pose } from "../src/figures.ts";
-import { count, org, projects, type Project } from "../src/projects.ts";
+import { org, projects, tagline, type Project } from "../src/projects.ts";
 
 interface Theme {
   ink: string;
@@ -90,14 +90,10 @@ async function site(): Promise<void> {
   await writeFile(join(out, "apple-touch-icon.png"), await png(icon(180, 30)));
   await writeFile(join(out, "logo.png"), await png(icon(1024, 168)));
 
+  // The name ends 4.35 units from the left edge of the L.
   const unit = 135;
-  const names = projects
-    .map(({ name, role }, i) => {
-      const y = 580 - (projects.length - 1 - i) * 30.5;
-      return text(name, 646, y, 23, SEMIBOLD, LIGHT.ink) + text(role, 806, y, 23, REGULAR, LIGHT.text);
-    })
-    .join("");
-  await writeFile(join(out, "og.png"), await png(svg(1200, 630, ground(1200, 630) + lockup(48, 45, unit, LIGHT) + names)));
+  const left = (1200 - unit * 4.35) / 2;
+  await writeFile(join(out, "og.png"), await png(svg(1200, 630, ground(1200, 630) + lockup(left, 45, unit, LIGHT))));
 }
 
 /** The figure starts as the L and takes its shape once. */
@@ -145,7 +141,7 @@ async function profile(repo: string): Promise<void> {
   await writeFile(
     join(folder, "README.md"),
     `<a href="https://loru.org">${picture("loru", "Library of Open Reusable Utilities", 420)}</a>\n\n<br>\n\n` +
-      `${count} open-source projects. Each figure is the same four pieces.\nHow to start each one: [loru.org](https://loru.org)\n\n<br>\n\n` +
+      `${tagline} Each figure is the same four pieces.\nHow to start each one: [loru.org](https://loru.org)\n\n<br>\n\n` +
       `${tiles.join("\n")}\n\n` +
       `Packages: [Docker Hub](https://hub.docker.com/u/loruorg), [Homebrew](${org}/homebrew-tap), [Scoop](${org}/scoop-bucket)\n`,
   );

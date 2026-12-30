@@ -78,4 +78,4 @@ Only the pieces move. CSS does all of it.
 
 ## Copy
 
-Few words, each one a fact. A project has a role of a few words, a summary of one or two sentences, the commands from its README, its site, its source and its licence. Leave out facts that go stale, such as versions and star counts. Never state or imply how many people are behind loru.
+Few words, each one a fact. A project has a role of a few words, a summary of one or two sentences, the commands from its README, its site, its source and its licence. Leave out facts that go stale, such as versions and star counts. A text about loru never counts or names the projects, because the set grows. Never state or imply how many people are behind loru.

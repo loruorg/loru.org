@@ -16,6 +16,9 @@ export interface Project {
 
 export const org = "https://github.com/loruorg";
 
+/** What loru is. The set of projects grows, so this text does not count or name them. */
+export const tagline = "Open-source software you can run yourself.";
+
 export const projects: readonly Project[] = [
   {
     id: "mcpd",
@@ -168,10 +171,5 @@ export const projects: readonly Project[] = [
     ],
   },
 ];
-
-const NUMBERS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
-
-/** The number of projects as a word, for the start of a sentence. */
-export const count: string = NUMBERS[projects.length] ?? String(projects.length);
 
 export const host = (url: string): string => new URL(url).host;

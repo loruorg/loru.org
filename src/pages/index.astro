@@ -4,7 +4,7 @@ import Mark from "../components/Mark.astro";
 import Pieces from "../components/Pieces.astro";
 import Base from "../layouts/Base.astro";
 import { cssTransform, fitted, L, poses } from "../figures";
-import { count, org, projects } from "../projects";
+import { org, projects, tagline } from "../projects";
 
 // The big L takes the figure of the project that is pointed at in the index.
 const figureRules = projects
@@ -16,7 +16,7 @@ const figureRules = projects
 ---
 <Base
   title="loru: Library of Open Reusable Utilities"
-  description={`${count} open-source projects: ${projects.map((p) => p.name).join(", ")}. See what each one does and how to start it.`}
+  description={`${tagline} See what each project does and how to start it.`}
   path="/"
 >
   <main>
@@ -38,7 +38,7 @@ const figureRules = projects
     </section>
 
     <section class="projects" aria-labelledby="projects">
-      <h2 id="projects"><span>{count} open-source projects. </span><span>Each figure is the same four pieces.</span></h2>
+      <h2 id="projects"><span>{tagline} </span><span>Each figure is the same four pieces.</span></h2>
       <div class="wall">
         {projects.map((project) => <Entry project={project} />)}
       </div>
