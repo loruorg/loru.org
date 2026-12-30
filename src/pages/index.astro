@@ -1,76 +1,88 @@
 ---
-import Entry from "../components/Entry.astro";
-import Mark from "../components/Mark.astro";
-import Pieces from "../components/Pieces.astro";
+import { type Metric, activity, tagline } from "../activity";
+import { tones } from "../colour";
+import { amount } from "../format";
 import Base from "../layouts/Base.astro";
-import { cssTransform, fitted, L, poses } from "../figures";
-import { org, projects, tagline } from "../projects";
+import { lane, still, streams } from "../river";
 
-// The big L takes the figure of the project that is pointed at in the index.
-const figureRules = projects
-  .map(({ id, figure }) => {
-    const at = fitted(figure).map((pose, i) => `--p${i}:${cssTransform(pose)}`);
-    return `.hero:has([data-figure="${id}"]:is(:hover,:focus-visible)){${at.join(";")}}`;
-  })
-  .join("");
+const { projects, weeks } = activity;
+const fills = tones(projects.length);
+const commits = streams(activity, "commits");
+const metrics: readonly Metric[] = ["commits", "stars"];
+const total = (metric: Metric): number => projects.reduce((sum, project) => sum + project.total[metric], 0);
+
+const DAY = 24 * 60 * 60 * 1000;
+const start = Date.parse(weeks[0] ?? "");
+const end = Date.parse(weeks.at(-1) ?? "");
+const months = Array.from({ length: Math.ceil((end - start) / (28 * DAY)) + 1 }, (_, i) => {
+  const from = new Date(start);
+  return Date.UTC(from.getUTCFullYear(), from.getUTCMonth() + 1 + i);
+})
+  .filter((time) => time < end - 7 * DAY)
+  .map((time) => ({
+    left: ((time - start) / (end - start)) * 100,
+    name: new Date(time).toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" }),
+  }));
+
+const RIVER = { width: 1440, height: 480 };
+const LANE = { width: 800, height: 120 };
 ---
-<Base
-  title="loru: Library of Open Reusable Utilities"
-  description={`${tagline} See what each project does and how to start it.`}
-  path="/"
->
+<Base title="loru: Library of Open Reusable Utilities" description={tagline} path="/">
   <main>
-    <section class="hero" aria-labelledby="title">
-      <div class="bar">
-        <button type="button" data-loop-button aria-label="Pause or play the animation" hidden>Pause</button>
-        <a href={org}>github.com/loruorg</a>
+    <section class="hero">
+      <h1>{tagline}</h1>
+      <div class="controls">
+        {metrics.map((metric) => (
+          <button type="button" data-metric={metric} aria-pressed={metric === "commits" ? "true" : "false"}>{amount(total(metric), metric)}</button>
+        ))}
+        <button type="button" class="pause" hidden>Pause</button>
       </div>
-      <svg class="figure" viewBox="0 0 400 400" aria-hidden="true">
-        <Pieces at={poses(L)} />
-      </svg>
-      <canvas data-loop aria-hidden="true"></canvas>
-      <h1 id="title">Library <br />of Open <br />Reusable <br />Utilities</h1>
-      <nav aria-label="Projects">
-        <ul>
-          {projects.map((p) => (
-            <li>
-              <a href={p.site} data-figure={p.id}><b>{p.name}</b> <span>{p.role}</span></a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <div class="river" role="img" aria-label="Commits in each week, one stream for each project">
+        <svg class="still" viewBox={`0 0 ${RIVER.width} ${RIVER.height}`} preserveAspectRatio="none" aria-hidden="true">
+          {still(commits.river, RIVER).map((d, i) => <path d={d} fill={fills[i]?.fill} />)}
+        </svg>
+      </div>
+      <div class="months" aria-hidden="true">
+        {months.map(({ left, name }) => <span style={`left:${left.toFixed(2)}%`}>{name}</span>)}
+      </div>
     </section>
 
-    <section class="projects" aria-labelledby="projects">
-      <h2 id="projects"><span>{tagline} </span><span>Each figure is the same four pieces.</span></h2>
-      <div class="wall">
-        {projects.map((project) => <Entry project={project} />)}
-      </div>
+    <section class="projects">
+      <h2 class="unseen">Projects</h2>
+      {projects.map((project, i) => (
+        <article>
+          <div>
+            <h3>{project.name}</h3>
+            <p>{project.description}</p>
+            <p class="facts">
+              <a href={project.site}>{new URL(project.site).host}</a>
+              <a href={project.source} aria-label={`${project.name} on GitHub`}>GitHub</a>
+              <span>{amount(project.total.commits, "commits")}</span>
+              {project.total.stars > 0 && <span>{amount(project.total.stars, "stars")}</span>}
+              {project.release && <span>{project.release}</span>}
+            </p>
+          </div>
+          <div class="lane">
+            <svg class="still" viewBox={`0 0 ${LANE.width} ${LANE.height}`} preserveAspectRatio="none" aria-hidden="true">
+              <path d={lane(commits.alone[i] ?? [], LANE)} fill={fills[i]?.fill} />
+            </svg>
+          </div>
+        </article>
+      ))}
     </section>
+
+    <svg class="flow" aria-hidden="true">
+      <g>{fills.map(({ fill }) => <path fill={fill} />)}</g>
+      <line />
+      <g>{projects.map(({ name }, i) => <text fill={fills[i]?.text}>{name}</text>)}</g>
+    </svg>
+    <p class="tip" hidden><b></b><span></span></p>
   </main>
-
   <footer>
-    <a class="wordmark" href="/"><Mark />loru</a>
-    <ul>
-      <li><a href={org}>GitHub</a></li>
-      <li><a href="https://hub.docker.com/u/loruorg">Docker Hub</a></li>
-      <li><a href={`${org}/homebrew-tap`}>Homebrew</a></li>
-      <li><a href={`${org}/scoop-bucket`}>Scoop</a></li>
-    </ul>
+    <a href="https://github.com/loruorg/loru.org">Source of this site</a>
+    <a href="https://github.com/loruorg/loru.org/blob/main/src/activity.json">Data</a>
   </footer>
-
-  <p class="visually-hidden" role="status" id="status"></p>
-
-  <style is:inline set:html={figureRules}></style>
-  <script>
-    import { mountCopy } from "../copy";
-    import { mountLoop } from "../play";
-    const status = document.querySelector<HTMLElement>("#status");
-    if (status) mountCopy(status);
-
-    const hero = document.querySelector<HTMLElement>(".hero");
-    const canvas = document.querySelector<HTMLCanvasElement>("[data-loop]");
-    const button = document.querySelector<HTMLButtonElement>("[data-loop-button]");
-    if (hero && canvas && button) mountLoop({ hero, canvas, button });
-  </script>
 </Base>
+<script>
+  import "../flow";
+</script>

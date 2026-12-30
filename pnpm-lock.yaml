@@ -8,12 +8,9 @@ importers:
 
   .:
     dependencies:
-      '@fontsource-variable/geist-mono':
+      '@fontsource-variable/onest':
         specifier: 6.0.1
         version: 6.0.1
-      '@fontsource-variable/golos-text':
-        specifier: 6.0.0
-        version: 6.0.0
       astro:
         specifier: 7.5.5
         version: 7.5.5(@types/node@24.19.5)(yaml@2.9.1)
@@ -24,9 +21,6 @@ importers:
       '@types/node':
         specifier: 24.19.5
         version: 24.19.5
-      fontkit:
-        specifier: 3.1.1
-        version: 3.1.1
       sharp:
         specifier: 0.35.6
         version: 0.35.6(@types/node@24.19.5)
@@ -276,11 +270,8 @@ packages:
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
 
-  '@fontsource-variable/geist-mono@6.0.1':
-    resolution: {integrity: sha512-Co7agl6kVwqt2vxr8w+FNJ00PeGAwctARJOR4zEVJfQwRxIl88ZZ65CmnUhDABkdnWKF3JLh1hLUYXQCiBc8JA==}
-
-  '@fontsource-variable/golos-text@6.0.0':
-    resolution: {integrity: sha512-yNso1LPAPR9PyX9bzgVTIIrLKGxIXoMTivdr6wP1rBCxVDSUOlNBFpAzrfmkMi8lKpUBc0cUGr+eXedF1m3kIw==}
+  '@fontsource-variable/onest@6.0.1':
+    resolution: {integrity: sha512-ymKWxa6+mKh7KUeYizYFyLdnNVj0NiM/QdaYMpHNOS/ePFyw5lw8uFesgjWZ7LZiCzRWQQFX0wR0khcVhlzCUw==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -805,9 +796,6 @@ packages:
   boolbase@1.0.0:
     resolution: {integrity: sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==}
 
-  brotli@2.2.0:
-    resolution: {integrity: sha512-rgAdFn9g2B2bY1zSaojrjamA6aa7zrt8iFfGr4rziJv6aCg2CT5beDXo15vXv+tM3qRI6kiOPfZOUtfaLCK/8w==}
-
   ccount@2.0.1:
     resolution: {integrity: sha512-eyrF0jiFpY+3drT6383f1qhkbGsLSifNAjA61IUjZjmLCWjItY6LB9ft9YhoDgwfmclB2zhu51Lc7+95b8NRAg==}
 
@@ -894,9 +882,6 @@ packages:
   devlop@1.1.0:
     resolution: {integrity: sha512-RWmIqhcFf1lRYBvNmr7qTNuyCt/7/ns2jbpp1+PalgE/rDQcBT0fioSMUpJ93irlUhC5hrg4cYqe6U+0ImW0rA==}
 
-  dfa@2.0.0:
-    resolution: {integrity: sha512-4Z/ig4JY/6CyXaPvkjuJu7q5+6SikugixA/1wf/52A9Z+WOJr8NFKd60pv6KCwsdVdDmCCE3JrGwPFYxNcw8xw==}
-
   diff@9.0.0:
     resolution: {integrity: sha512-svtcdpS8CgJyqAjEQIXdb3OjhFVVYjzGAPO8WGCmRbrml64SPw/jJD4GoE98aR7r25A0XcgrK3F02yw9R/vhQw==}
     engines: {node: '>=0.3.1'}
@@ -970,9 +955,6 @@ packages:
       picomatch:
         optional: true
 
-  fflate@0.8.4:
-    resolution: {integrity: sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==}
-
   flattie@1.1.1:
     resolution: {integrity: sha512-9UbaD6XdAL97+k/n+N7JwX46K/M6Zc6KcFYskrYL8wbBV/Uyk0CTAMY0VT+qiK5PM7AIc9aTWYtq65U7T+aCNQ==}
     engines: {node: '>=8'}
@@ -982,9 +964,6 @@ packages:
 
   fontace@0.4.1:
     resolution: {integrity: sha512-lDMvbAzSnHmbYMTEld5qdtvNH2/pWpICOqpean9IgC7vUbUJc3k+k5Dokp85CegamqQpFbXf0rAVkbzpyTA8aw==}
-
-  fontkit@3.1.1:
-    resolution: {integrity: sha512-ztxqBijRfmdAWqz2hNaPxQizUei5PiSBX/wuE9zbBpreOmyUMIyemE74PVjO7uxK5Dly4kTIpddC2fqIwqt+OA==}
 
   fontkitten@1.0.3:
     resolution: {integrity: sha512-Wp1zXWPVUPBmfoa3Cqc9ctaKuzKAV6uLstRqlR56kSjplf5uAce+qeyYym7F+PHbGTk+tCEdkCW6RD7DX/gBZw==}
@@ -1290,9 +1269,6 @@ packages:
   resolve-pkg-maps@1.0.0:
     resolution: {integrity: sha512-seS2Tj26TBVOC2NIc2rOe2y2ZO7efxITtLZcGSOnHHNOQ7CkiUBfw0Iw2ck6xkIhPwLhKNLS8BO+hEpngQlqzw==}
 
-  restructure@3.0.2:
-    resolution: {integrity: sha512-gSfoiOEA0VPE6Tukkrr7I0RBdE0s7H1eFCDBk05l1KIQT1UIKNc5JZy6jdyW6eYH3aR3g5b3PuL77rq0hvwtAw==}
-
   retext-smartypants@6.2.0:
     resolution: {integrity: sha512-kk0jOU7+zGv//kfjXEBjdIryL1Acl4i9XNkHxtM7Tm5lFiCog576fjNC9hjoR7LTKQ0DsPWy09JummSsH1uqfQ==}
 
@@ -1423,13 +1399,6 @@ packages:
   undici@8.14.0:
     resolution: {integrity: sha512-MqM6wqORYo0jb1WFUwFKZTFWFz6VeBMPj9op5Hq+RvlrQjISQCyLEfx5+/iqOLWC/LL1HliJ5t0NP1BgYpXeVQ==}
     engines: {node: '>=22.19.0'}
-
-  unicode-properties@2.0.2:
-    resolution: {integrity: sha512-7MWOxBC6aT/+xeMKjdnp3GEuAMLmu0uRGD3jAN3PrGnjKynnellVkvQ6OYdeSIBwSdo67+zvgs1//7Qenb9iSA==}
-
-  unicode-trie@3.0.0:
-    resolution: {integrity: sha512-Cy+7EIpopVQ7ZCVZ8dFo1fmTk1lHMNxY62SeEhxsVEmISZEryEGgKSLzz6z6pquJXXopamfpi2AzsDCJ7KmAOA==}
-    engines: {node: '>=20.17.0'}
 
   unified@11.0.5:
     resolution: {integrity: sha512-xKvGhPWw3k84Qjh8bI3ZeJjqnyadK+GEFtazSfZv/rKeTkTjOJho6mFqh2SM96iIcZokxiOpg78GazTSg8+KHA==}
@@ -1996,9 +1965,7 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  '@fontsource-variable/geist-mono@6.0.1': {}
-
-  '@fontsource-variable/golos-text@6.0.0': {}
+  '@fontsource-variable/onest@6.0.1': {}
 
   '@img/colour@1.1.0': {}
 
@@ -2492,8 +2459,6 @@ snapshots:
 
   boolbase@1.0.0: {}
 
-  brotli@2.2.0: {}
-
   ccount@2.0.1: {}
 
   character-entities-html4@2.1.0: {}
@@ -2566,8 +2531,6 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
-  dfa@2.0.0: {}
-
   diff@9.0.0: {}
 
   dom-serializer@2.0.0:
@@ -2627,8 +2590,6 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.7
 
-  fflate@0.8.4: {}
-
   flattie@1.1.1: {}
 
   fnv1a-64@0.1.2: {}
@@ -2636,15 +2597,6 @@ snapshots:
   fontace@0.4.1:
     dependencies:
       fontkitten: 1.0.3
-
-  fontkit@3.1.1:
-    dependencies:
-      brotli: 2.2.0
-      dfa: 2.0.0
-      fflate: 0.8.4
-      restructure: 3.0.2
-      unicode-properties: 2.0.2
-      unicode-trie: 3.0.0
 
   fontkitten@1.0.3:
     dependencies:
@@ -2904,8 +2856,6 @@ snapshots:
 
   resolve-pkg-maps@1.0.0: {}
 
-  restructure@3.0.2: {}
-
   retext-smartypants@6.2.0:
     dependencies:
       '@types/nlcst': 2.0.3
@@ -3099,14 +3049,6 @@ snapshots:
   undici-types@7.24.6: {}
 
   undici@8.14.0: {}
-
-  unicode-properties@2.0.2:
-    dependencies:
-      unicode-trie: 3.0.0
-
-  unicode-trie@3.0.0:
-    dependencies:
-      fflate: 0.8.4
 
   unified@11.0.5:
     dependencies:

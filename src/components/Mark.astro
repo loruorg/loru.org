@@ -1,7 +1,0 @@
----
-// The loru mark for small sizes, with a wider channel between the pieces.
-import { L, PIECE_SMALL, poses, svgTransform } from "../figures";
----
-<svg class="mark" viewBox="0 0 400 400" aria-hidden="true">
-  {poses(L).map((pose, i) => <path class:list={{ grey: i === 0 }} transform={svgTransform(pose)} d={PIECE_SMALL} />)}
-</svg>

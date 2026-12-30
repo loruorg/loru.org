@@ -1,16 +1,26 @@
 # loru.org
 
-The site of the Library of Open Reusable Utilities: [loru.org](https://loru.org). Astro, static.
+[loru.org](https://loru.org) draws the work on every [loru](https://github.com/loruorg) project as one river. Each project is a stream, and the stream is wide in the weeks with many commits. A second view shows the stars.
+
+A GitHub Action reads the repositories every day, saves the numbers in [`src/activity.json`](src/activity.json) and deploys the site.
+
+## Add a project
+
+Make the repository public and set its description and website on GitHub. The next daily run adds it. To see it at once, start the Deploy workflow by hand.
+
+A repository with no website, or with loru.org as its website, does not appear.
+
+## Run it
+
+You need Node 24 and pnpm.
 
 ```sh
 pnpm install
 pnpm dev
 ```
 
-A push to `main` deploys to Cloudflare (`.github/workflows/deploy.yml`).
+`pnpm run update` gets new numbers. It needs the [GitHub CLI](https://cli.github.com), signed in.
 
-## Add a project
+## Licence
 
-1. Add it to `src/projects.ts`. Its figure is four L pieces, and the first one is grey.
-2. Run `pnpm assets` for the icons and the share image.
-3. Run `pnpm assets <path to a clone of loruorg/.github>` for the GitHub profile, then commit there.
+[MIT](LICENSE)

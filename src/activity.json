@@ -1,0 +1,387 @@
+{
+ "weeks": [
+  "2026-10-14",
+  "2026-10-21",
+  "2026-10-28",
+  "2026-11-04",
+  "2026-11-11",
+  "2026-11-18",
+  "2026-11-25",
+  "2026-12-02",
+  "2026-12-09",
+  "2026-12-16",
+  "2026-12-23",
+  "2026-12-30"
+ ],
+ "projects": [
+  {
+   "name": "micaforge",
+   "description": "Open-source, cookieless web and product analytics that also measures AI crawlers and agents.",
+   "site": "https://micaforge.com",
+   "source": "https://github.com/loruorg/micaforge",
+   "release": "v1.1.0",
+   "total": {
+    "commits": 171,
+    "stars": 1
+   },
+   "weekly": {
+    "commits": [
+     38,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     17,
+     0,
+     40,
+     48,
+     27
+    ],
+    "stars": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "name": "mossflux",
+   "description": "Exact molecular similarity and SMARTS substructure search in Rust.",
+   "site": "https://mossflux.com",
+   "source": "https://github.com/loruorg/mossflux",
+   "release": "v0.1.0",
+   "total": {
+    "commits": 177,
+    "stars": 1
+   },
+   "weekly": {
+    "commits": [
+     5,
+     5,
+     0,
+     15,
+     21,
+     3,
+     25,
+     18,
+     21,
+     19,
+     21,
+     24
+    ],
+    "stars": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "name": "mcpd",
+   "description": "Open-source agent observability, evaluation and durable workflows in one Rust binary. OpenTelemetry in, six SDKs, self-hosted or at mcpd.sh.",
+   "site": "https://mcpd.sh",
+   "source": "https://github.com/loruorg/mcpd",
+   "release": "v0.2.0",
+   "total": {
+    "commits": 683,
+    "stars": 1
+   },
+   "weekly": {
+    "commits": [
+     268,
+     1,
+     0,
+     17,
+     21,
+     9,
+     21,
+     15,
+     21,
+     17,
+     34,
+     259
+    ],
+    "stars": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "name": "comply-wiki",
+   "description": "A free, sourced reference to the compliance frameworks SaaS companies get asked for.",
+   "site": "https://comply.wiki",
+   "source": "https://github.com/loruorg/comply-wiki",
+   "release": null,
+   "total": {
+    "commits": 268,
+    "stars": 0
+   },
+   "weekly": {
+    "commits": [
+     0,
+     12,
+     0,
+     15,
+     18,
+     9,
+     18,
+     21,
+     18,
+     20,
+     24,
+     113
+    ],
+    "stars": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "looptake",
+   "description": "Open-source AI video studio with every Higgsfield feature. Make clips, ads, music videos, short films and whole series with the same cast in every shot. Self-host it with Docker, or use Looptake Cloud.",
+   "site": "https://looptake.com",
+   "source": "https://github.com/loruorg/looptake",
+   "release": null,
+   "total": {
+    "commits": 108,
+    "stars": 3
+   },
+   "weekly": {
+    "commits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     36,
+     49,
+     23
+    ],
+    "stars": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "name": "turmite",
+   "description": "Self-hosted crypto payment gateway for Bitcoin, Monero, USDT and USDC. Coins go to your own wallets.",
+   "site": "https://turmite.com",
+   "source": "https://github.com/loruorg/turmite",
+   "release": "v0.5.0",
+   "total": {
+    "commits": 125,
+    "stars": 1
+   },
+   "weekly": {
+    "commits": [
+     0,
+     0,
+     5,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     116
+    ],
+    "stars": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "name": "emufleet",
+   "description": "The free, open-source BlueStacks alternative. Android apps and games on macOS, Windows and Linux in Google's own emulator, with game controls, macros and multi-instance sync.",
+   "site": "https://emufleet.com",
+   "source": "https://github.com/loruorg/emufleet",
+   "release": "v0.2.0",
+   "total": {
+    "commits": 37,
+    "stars": 1
+   },
+   "weekly": {
+    "commits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     34,
+     3
+    ],
+    "stars": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "name": "bareapk",
+   "description": "Run Android apps as normal programs on macOS, Windows and Linux. No emulator, no virtual machine. Pure Rust.",
+   "site": "https://bareapk.com",
+   "source": "https://github.com/loruorg/bareapk",
+   "release": null,
+   "total": {
+    "commits": 267,
+    "stars": 0
+   },
+   "weekly": {
+    "commits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     267
+    ],
+    "stars": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "cogore",
+   "description": "Learn to pretrain, fine-tune and serve language models. Practice system design with free lessons, interactive labs and interview questions.",
+   "site": "https://cogore.com",
+   "source": "https://github.com/loruorg/cogore",
+   "release": null,
+   "total": {
+    "commits": 12,
+    "stars": 1
+   },
+   "weekly": {
+    "commits": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     12
+    ],
+    "stars": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   }
+  }
+ ]
+}

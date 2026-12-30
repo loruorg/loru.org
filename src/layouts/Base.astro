@@ -1,9 +1,8 @@
 ---
-import "@fontsource-variable/golos-text/wght.css";
-import "@fontsource-variable/geist-mono/wght.css";
+import "@fontsource-variable/onest/wght.css";
 import "../styles/site.css";
-import { PIECE } from "../figures";
-import { org } from "../projects";
+import { org } from "../activity";
+import { mark } from "../mark";
 
 interface Props {
   title: string;
@@ -45,7 +44,7 @@ const organization = {
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:image" content={at("/og.png")} />
-        <meta property="og:image:alt" content="The loru mark, an L made of four equal L-shaped pieces, with the name Library of Open Reusable Utilities." />
+        <meta property="og:image:alt" content="The commits of every loru project as one river." />
         <meta name="twitter:card" content="summary_large_image" />
         <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />
       </>
@@ -54,7 +53,10 @@ const organization = {
     )}
   </head>
   <body>
-    <svg class="defs" aria-hidden="true"><path id="piece" d={PIECE} /></svg>
+    <header>
+      <a class="home" href="/"><svg viewBox="0 0 100 100" aria-hidden="true" set:html={mark()} />loru</a>
+      <a href={org}>GitHub</a>
+    </header>
     <slot />
   </body>
 </html>
