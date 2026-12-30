@@ -7,19 +7,19 @@ related_targets: []
 
 ## Scope
 
-loru.org home page. Mode: Persuade. Audience: developers who met one loru project and check the org behind it. Action: open a project site. Proof: each project's own measured facts and licence. Constraints: minimal copy; never imply how many people run the org; user's slop list (no tags, italics, negative tracking, dividers, bordered containers, section numbers, many shades or opacities, detailed diagrams).
+loru.org home page. Mode: Persuade. Audience: developers who met one loru project and check the org behind it. Action: copy a start command or open a project site. Constraints: light theme, minimal copy, and never imply how many people run the org.
 
 ## Direction contract
 
-THESIS: loru is a collection of reusable utilities, so the page is its open storage: one live specimen made of shared square cells reassembles into each project's working mechanism. It refuses the row of project cards.
+THESIS: a library of reusable utilities is drawn with one reusable piece. Four copies make the logo and all project figures.
 
-OWN-WORLD: gallery-grey ground, white label paper, near-black ink, one specimen red for the active mark. Square cells are the only particle. Labels set in a mono face for data; display in a grotesk at zero tracking. No borders, dividers, pills, gradients or glass.
+OWN-WORLD: solid black shapes with clear channels and one grey, on white. No lines, boxes or accent colour.
 
-STORY: The visitor reads what loru is, watches each mechanism run (exact molecular match, agent trace, human and agent traffic, a turmite drawing its T), believes the org ships exact self-hosted Rust tools, and clicks through to a project.
+STORY: the visitor reads the name inside the L, sees the L turn into a project, then finds what each project does and the command that starts it.
 
-FIRST VIEWPORT: desktop left 5/12: wordmark, h1 "Library of Open Reusable Utilities", one line, the four-name index, each a link with one fact; a red square marks the active name. Right 7/12, full height: the specimen canvas at large scale. GitHub link top right. Mobile: canvas band on top, index below, all four names in the first screen.
+FIRST VIEWPORT: the L fills the height of the window at the left. The name is in its open corner. The project list is at the lower right, and each name changes the L. On a phone, the L fills the width.
 
-FORM: specimen drawer as modern open storage, candidate 6 of 7; seed:1844217162897b09. Signature interaction: hover, focus or scroll to a project and every cell flies, staggered, to its new form; pointer tilts the 3D view. Raise from darkroom: each reveal is one continuous emergence. Raise from Toyism plate: one shared vocabulary of square cells for all four. Raise from combo sheet: a dense exact register anchors the foot. Raise from akari: inactive names rest dim; the active one lights.
+FORM: a specimen sheet of solid marks. seed: none (pinned). The owner asked for a logo "similar to" the in-house set of solid geometric marks, and for a site that is "cool, useful, and minimal", in a "light theme".
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 

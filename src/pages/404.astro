@@ -1,11 +1,14 @@
 ---
-import Mark from "../components/Mark.astro";
+import Pieces from "../components/Pieces.astro";
 import Base from "../layouts/Base.astro";
+import { L, poses } from "../figures";
 ---
-<Base title="Not found · loru" description="This page does not exist.">
+<Base title="Not found: loru" description="This page does not exist.">
   <main class="lost">
-    <a class="wordmark" href="/"><Mark />loru</a>
+    <svg class="figure" viewBox="0 0 400 400" aria-hidden="true">
+      <Pieces at={poses(L)} />
+    </svg>
     <h1>This page does not exist.</h1>
-    <p><a href="/">Go to the library</a></p>
+    <p><a href="/">Go to the projects</a></p>
   </main>
 </Base>

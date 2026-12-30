@@ -1,0 +1,42 @@
+---
+import { L, poses, size, UNIT } from "../figures";
+import { host, type Project } from "../projects";
+import Pieces from "./Pieces.astro";
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const { width, height } = size(project.figure);
+---
+<article class="entry" id={project.id}>
+  <h3>
+    <a href={project.site}>
+      <svg
+        class="figure"
+        viewBox={`0 0 ${width * UNIT} ${height * UNIT}`}
+        style={`--w:${width};--h:${height}`}
+        aria-hidden="true"
+      >
+        <Pieces at={poses(project.figure)} from={poses(L, [0, height - 4])} />
+      </svg>
+      {project.name}
+    </a>
+  </h3>
+  <p>{project.summary}</p>
+  {
+    project.start && (
+      <div class="start">
+        <pre><code>{project.start}</code></pre>
+        <button type="button" data-copy aria-label={`Copy the commands for ${project.name}`} hidden>
+          Copy
+        </button>
+      </div>
+    )
+  }
+  <p class="links">
+    <a href={project.site} aria-label={`${project.name} website`}>{host(project.site)}</a>
+    <a href={project.repo} aria-label={`${project.name} source`}>Source</a>
+    <span>{project.licence}</span>
+  </p>
+</article>

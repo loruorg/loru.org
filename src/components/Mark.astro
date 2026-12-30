@@ -1,9 +1,7 @@
 ---
-// The loru mark: four cells on a 2 x 2 grid. The last cell carries the specimen red.
+// The loru mark for small sizes, with a wider channel between the pieces.
+import { L, PIECE_SMALL, poses, svgTransform } from "../figures";
 ---
-<svg viewBox="0 0 16 16" aria-hidden="true">
-  <rect x="0" y="0" width="7" height="7" fill="currentColor" />
-  <rect x="9" y="0" width="7" height="7" fill="currentColor" />
-  <rect x="0" y="9" width="7" height="7" fill="currentColor" />
-  <rect x="9" y="9" width="7" height="7" fill="var(--mark)" />
+<svg class="mark" viewBox="0 0 400 400" aria-hidden="true">
+  {poses(L).map((pose, i) => <path class:list={{ grey: i === 0 }} transform={svgTransform(pose)} d={PIECE_SMALL} />)}
 </svg>

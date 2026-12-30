@@ -1,0 +1,19 @@
+---
+import { cssTransform, type Pose } from "../figures";
+
+interface Props {
+  at: readonly Pose[];
+  /** Where the pieces come from, if they move. */
+  from?: readonly Pose[];
+}
+const { at, from } = Astro.props;
+---
+{
+  at.map((pose, i) => (
+    <use
+      href="#piece"
+      class="piece"
+      style={`--at:${cssTransform(pose)}` + (from ? `;--from:${cssTransform(from[i]!)}` : "")}
+    />
+  ))
+}

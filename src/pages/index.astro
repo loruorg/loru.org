@@ -1,103 +1,66 @@
 ---
-import Arrow from "../components/Arrow.astro";
+import Entry from "../components/Entry.astro";
 import Mark from "../components/Mark.astro";
+import Pieces from "../components/Pieces.astro";
 import Base from "../layouts/Base.astro";
-import { host, projects } from "../projects";
+import { cssTransform, fitted, L, poses } from "../figures";
+import { count, org, projects } from "../projects";
 
-const org = "https://github.com/loruorg";
-const first = projects[0]!;
+// The big L takes the figure of the project that is pointed at in the index.
+const figureRules = projects
+  .map(({ id, figure }) => {
+    const at = fitted(figure).map((pose, i) => `--p${i}:${cssTransform(pose)}`);
+    return `.hero:has([data-figure="${id}"]:is(:hover,:focus-visible)){${at.join(";")}}`;
+  })
+  .join("");
 ---
 <Base
-  title="loru · Library of Open Reusable Utilities"
-  description="Open-source Rust servers you run yourself: mossflux, mcpd, Micaforge and Turmite."
+  title="loru: Library of Open Reusable Utilities"
+  description={`${count} open-source projects: ${projects.map((p) => p.name).join(", ")}. See what each one does and how to start it.`}
   path="/"
 >
-    <div class="stage">
-      <header class="bar">
-        <a class="wordmark" href="/" aria-label="loru, home"><Mark />loru</a>
-        <a class="source" href={org}>
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" /></svg>
-          loruorg
-        </a>
-      </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <a class="org" href={org}>github.com/loruorg</a>
+      <svg class="figure" viewBox="0 0 400 400" aria-hidden="true">
+        <Pieces at={poses(L)} />
+      </svg>
+      <h1 id="title">Library <br />of Open <br />Reusable <br />Utilities</h1>
+      <nav aria-label="Projects">
+        <ul>
+          {projects.map((p) => (
+            <li>
+              <a href={p.site} data-figure={p.id}><b>{p.name}</b> <span>{p.role}</span></a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </section>
 
-      <div class="vitrine">
-        <canvas data-specimen role="img" aria-label={first.specimen}></canvas>
+    <section class="projects" aria-labelledby="projects">
+      <h2 id="projects"><span>{count} open-source projects. </span><span>Each figure is the same four pieces.</span></h2>
+      <div class="wall">
+        {projects.map((project) => <Entry project={project} />)}
       </div>
+    </section>
+  </main>
 
-      <main>
-        <section class="hero" data-hero aria-labelledby="title">
-          <div>
-            <h1 id="title">Library of Open Reusable Utilities</h1>
-            <p class="line">Open-source Rust servers you run yourself.</p>
-          </div>
-          <nav aria-label="Projects">
-            <ul class="index">
-              {projects.map((p) => (
-                <li>
-                  <a href={p.site} data-project={p.id}>
-                    <span class="tick" aria-hidden="true"></span>
-                    <span class="name">{p.name}</span>
-                    <span class="role">{p.role}</span>
-                    <Arrow />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </section>
+  <footer>
+    <a class="wordmark" href="/"><Mark />loru</a>
+    <ul>
+      <li><a href={org}>GitHub</a></li>
+      <li><a href="https://hub.docker.com/u/loruorg">Docker Hub</a></li>
+      <li><a href={`${org}/homebrew-tap`}>Homebrew</a></li>
+      <li><a href={`${org}/scoop-bucket`}>Scoop</a></li>
+    </ul>
+  </footer>
 
-        {projects.map((p) => (
-          <section class="plate" id={p.id} data-plate={p.id} data-label={p.specimen} aria-labelledby={`${p.id}-name`}>
-            <h2 id={`${p.id}-name`}><span class="tick" aria-hidden="true"></span>{p.name}</h2>
-            <p class="summary">{p.summary}</p>
-            <dl class="facts">
-              {p.facts.map(([label, value]) => (
-                <>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </>
-              ))}
-            </dl>
-            <p class="links">
-              <a href={p.site}>{host(p.site)}<Arrow /></a>
-            </p>
-          </section>
-        ))}
-      </main>
-    </div>
+  <p class="visually-hidden" role="status" id="status"></p>
 
-    <footer class="register">
-      <div class="table">
-        <table>
-          <caption class="visually-hidden">Projects, licences and sources</caption>
-          <thead>
-            <tr>
-              <th scope="col">Project</th>
-              <th scope="col">Licence</th>
-              <th scope="col">Source</th>
-              <th scope="col" class="site">Site</th>
-            </tr>
-          </thead>
-          <tbody>
-            {projects.map((p) => (
-              <tr>
-                <td>{p.name}</td>
-                <td>{p.licence.split(" or ").map((id, k) => <>{k > 0 && " or "}<span class="id">{id}</span></>)}</td>
-                <td><a href={p.repo}>{p.repo.replace("https://github.com/", "")}</a></td>
-                <td class="site"><a href={p.site}>{host(p.site)}</a></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div class="colophon">
-        <a class="wordmark" href="/"><Mark />loru</a>
-      </div>
-    </footer>
-
-    <script>
-      import { mount } from "../specimen/mount";
-      mount();
-    </script>
+  <style is:inline set:html={figureRules}></style>
+  <script>
+    import { mountCopy } from "../copy";
+    const status = document.querySelector<HTMLElement>("#status");
+    if (status) mountCopy(status);
+  </script>
 </Base>
