@@ -1,12 +1,12 @@
 # Design
 
-The river is the design. Everything else is black text on white.
+One flower and one list of names. Before you add something, look for something to remove.
 
 - Data: all numbers, names and texts come from GitHub. Nothing about a project is written by hand.
-- Width: the river is as wide as the square root of the commits in that week, so a quiet week stays visible. Inside the river each stream has its exact share. The label under the pointer gives the real numbers.
-- Order and colour: the oldest repository is at the top and darkest, the newest at the bottom and lightest. `src/colour.ts` makes the tones for any number of streams. Colour is for streams and the mark only.
-- Motion: the middle line of the river moves, the width of a stream never does. The pointer makes ripples. When a project scrolls into view, its stream leaves the river and flows to it. With reduced motion the river is still.
-- Mark: a disc that two currents cut into three streams, in `src/mark.ts`. It does not move. All icons are made from it at build time.
+- Flower: each dot is a commit, at the golden angle from the one before it, like the seeds of a sunflower (`src/flower.ts`). It shows the last 3,000 commits at most.
+- Motion (`src/bloom.ts`): new dots leave the middle and the others move outwards. A wave of size runs to the rim. The pointer stirs the dots. When a project is chosen, its dots gather in the middle and the others get small. The visitor can pause it. With reduced motion the flower is still.
+- Colour: one blue, lighter at the top, for the flower and the mark only. Text is near black, with one grey. Light theme only.
+- Mark: a flower with petals that grow as they go around, in `src/mark.ts`. It does not move. All icons are made from it at build time.
 - Type: Onest, with normal letter spacing and no italics.
-- Layout: no borders, dividers, cards or tags. Light theme only. The GitHub banner also has a dark version.
+- Layout: no borders, dividers, cards or tags. A project shows its name. Its text and links open on a click.
 - Text: facts only, in few words. Never count the projects, because the set grows. Never say or imply how many people are behind loru.

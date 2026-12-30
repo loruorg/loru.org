@@ -1,88 +1,42 @@
 ---
-import { type Metric, activity, tagline } from "../activity";
-import { tones } from "../colour";
-import { amount } from "../format";
+import { activity, tagline } from "../activity";
+import { flower } from "../flower";
 import Base from "../layouts/Base.astro";
-import { lane, still, streams } from "../river";
 
-const { projects, weeks } = activity;
-const fills = tones(projects.length);
-const commits = streams(activity, "commits");
-const metrics: readonly Metric[] = ["commits", "stars"];
-const total = (metric: Metric): number => projects.reduce((sum, project) => sum + project.total[metric], 0);
-
-const DAY = 24 * 60 * 60 * 1000;
-const start = Date.parse(weeks[0] ?? "");
-const end = Date.parse(weeks.at(-1) ?? "");
-const months = Array.from({ length: Math.ceil((end - start) / (28 * DAY)) + 1 }, (_, i) => {
-  const from = new Date(start);
-  return Date.UTC(from.getUTCFullYear(), from.getUTCMonth() + 1 + i);
-})
-  .filter((time) => time < end - 7 * DAY)
-  .map((time) => ({
-    left: ((time - start) / (end - start)) * 100,
-    name: new Date(time).toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" }),
-  }));
-
-const RIVER = { width: 1440, height: 480 };
-const LANE = { width: 800, height: 120 };
+const { projects, latest } = activity;
+const number = (value: number): string => value.toLocaleString("en");
+const amount = (value: number, unit: string): string => `${number(value)} ${unit}${value === 1 ? "" : "s"}`;
+const total = projects.reduce((sum, { commits }) => sum + commits, 0);
+const caption = total > latest.length ? `Each dot is one of the last ${number(latest.length)} commits.` : `Each dot is a commit. ${number(total)} so far.`;
 ---
 <Base title="loru: Library of Open Reusable Utilities" description={tagline} path="/">
   <main>
-    <section class="hero">
+    <section class="text">
       <h1>{tagline}</h1>
-      <div class="controls">
-        {metrics.map((metric) => (
-          <button type="button" data-metric={metric} aria-pressed={metric === "commits" ? "true" : "false"}>{amount(total(metric), metric)}</button>
-        ))}
-        <button type="button" class="pause" hidden>Pause</button>
-      </div>
-      <div class="river" role="img" aria-label="Commits in each week, one stream for each project">
-        <svg class="still" viewBox={`0 0 ${RIVER.width} ${RIVER.height}`} preserveAspectRatio="none" aria-hidden="true">
-          {still(commits.river, RIVER).map((d, i) => <path d={d} fill={fills[i]?.fill} />)}
-        </svg>
-      </div>
-      <div class="months" aria-hidden="true">
-        {months.map(({ left, name }) => <span style={`left:${left.toFixed(2)}%`}>{name}</span>)}
-      </div>
-    </section>
-
-    <section class="projects">
-      <h2 class="unseen">Projects</h2>
-      {projects.map((project, i) => (
-        <article>
-          <div>
-            <h3>{project.name}</h3>
+      <div class="projects">
+        {projects.map((project) => (
+          <details name="project" data-caption={`${amount(project.commits, "commit")} to ${project.name}.`}>
+            <summary>{project.name}</summary>
             <p>{project.description}</p>
             <p class="facts">
               <a href={project.site}>{new URL(project.site).host}</a>
               <a href={project.source} aria-label={`${project.name} on GitHub`}>GitHub</a>
-              <span>{amount(project.total.commits, "commits")}</span>
-              {project.total.stars > 0 && <span>{amount(project.total.stars, "stars")}</span>}
+              {project.stars > 0 && <span>{amount(project.stars, "star")}</span>}
               {project.release && <span>{project.release}</span>}
             </p>
-          </div>
-          <div class="lane">
-            <svg class="still" viewBox={`0 0 ${LANE.width} ${LANE.height}`} preserveAspectRatio="none" aria-hidden="true">
-              <path d={lane(commits.alone[i] ?? [], LANE)} fill={fills[i]?.fill} />
-            </svg>
-          </div>
-        </article>
-      ))}
+          </details>
+        ))}
+      </div>
     </section>
-
-    <svg class="flow" aria-hidden="true">
-      <g>{fills.map(({ fill }) => <path fill={fill} />)}</g>
-      <line />
-      <g>{projects.map(({ name }, i) => <text fill={fills[i]?.text}>{name}</text>)}</g>
-    </svg>
-    <p class="tip" hidden><b></b><span></span></p>
+    <figure>
+      <div class="flower">
+        <svg viewBox="-250 -250 500 500" aria-hidden="true" set:html={flower(215, latest.length)} />
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <figcaption><span>{caption}</span><button type="button" hidden>Pause</button></figcaption>
+    </figure>
   </main>
-  <footer>
-    <a href="https://github.com/loruorg/loru.org">Source of this site</a>
-    <a href="https://github.com/loruorg/loru.org/blob/main/src/activity.json">Data</a>
-  </footer>
 </Base>
 <script>
-  import "../flow";
+  import "../bloom";
 </script>

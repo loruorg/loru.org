@@ -1,7 +1,5 @@
 import data from "./activity.json";
 
-export type Metric = "commits" | "stars";
-
 export interface Project {
   name: string;
   description: string;
@@ -9,16 +7,15 @@ export interface Project {
   source: string;
   /** Tag of the latest release, if there is one. */
   release: string | null;
-  total: Record<Metric, number>;
-  /** One value for each week: new commits, and all stars up to that week. */
-  weekly: Record<Metric, readonly number[]>;
+  commits: number;
+  stars: number;
 }
 
 export interface Activity {
-  /** The last day of each week, oldest first. */
-  weeks: readonly string[];
   /** Oldest repository first. */
   projects: readonly Project[];
+  /** The latest commits of all projects, newest first. Each one is the index of its project. */
+  latest: readonly number[];
 }
 
 export const activity: Activity = data;

@@ -1,10 +1,12 @@
-import { tones } from "./colour";
+import { sky } from "./flower";
 
-const UPPER = "M-4 33C14 28 22 41 36 43 62 47 74 14 104 19";
-const LOWER = "M-4 67C14 62 22 75 36 77 62 81 74 48 104 53";
+const PETALS = 6;
 
-/** The mark in a box of 100: a disc that two currents cut into three streams. */
-export function mark(id = "mark"): string {
-  const [dark, middle, light] = tones(3).map(({ fill }) => fill);
-  return `<mask id="${id}"><circle cx="50" cy="50" r="47" fill="#fff"/><path d="${UPPER}${LOWER}" fill="none" stroke="#000" stroke-width="6.5"/></mask><g mask="url(#${id})"><path fill="${light}" d="M0 0H100V100H0z"/><path fill="${middle}" d="${LOWER}V-4H-4z"/><path fill="${dark}" d="${UPPER}V-4H-4z"/></g>`;
+/** The mark in a box of 100: a flower with petals that grow as they go around. */
+export function mark(): string {
+  const petals = Array.from({ length: PETALS }, (_, i) => {
+    const angle = ((i - 1) / PETALS) * 2 * Math.PI;
+    return `<circle cx="${(33 * Math.cos(angle)).toFixed(2)}" cy="${(33 * Math.sin(angle)).toFixed(2)}" r="${(7.5 + (8.5 * i) / (PETALS - 1)).toFixed(2)}"/>`;
+  });
+  return `<g transform="translate(50 50)">${sky("mark", 48)}<g fill="url(#mark)"><circle r="12"/>${petals.join("")}</g></g>`;
 }

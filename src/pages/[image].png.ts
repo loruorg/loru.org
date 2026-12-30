@@ -1,28 +1,16 @@
 import type { APIRoute, InferGetStaticPropsType } from "astro";
 import sharp from "sharp";
 import { activity } from "../activity";
-import { tones } from "../colour";
+import { flower } from "../flower";
 import { mark } from "../mark";
-import { still, streams } from "../river";
 
 /** The mark on white, with free space around it. */
-const icon = (size: number, scale: number) => ({
-  width: size,
-  height: size,
-  art: `<g transform="translate(${(size * (1 - scale)) / 2} ${(size * (1 - scale)) / 2}) scale(${(size * scale) / 100})">${mark()}</g>`,
-});
-
-function card() {
-  const fills = tones(activity.projects.length);
-  const river = still(streams(activity, "commits").river, { width: 1200, height: 400 }, (place) => 14 * Math.sin(place * 7));
-  const paths = river.map((d, i) => `<path d="${d}" fill="${fills[i]?.fill}"/>`).join("");
-  return { width: 1200, height: 630, art: `<g transform="translate(72 56) scale(1.3)">${mark()}</g><g transform="translate(0 210)">${paths}</g>` };
-}
+const icon = (size: number) => ({ width: size, height: size, art: `<g transform="translate(${size * 0.12} ${size * 0.12}) scale(${(size * 0.76) / 100})">${mark()}</g>` });
 
 export const getStaticPaths = () => [
-  { params: { image: "og" }, props: card() },
-  { params: { image: "logo" }, props: icon(1024, 0.76) },
-  { params: { image: "apple-touch-icon" }, props: icon(180, 0.8) },
+  { params: { image: "og" }, props: { width: 1200, height: 630, art: `<g transform="translate(600 315)">${flower(275, activity.latest.length)}</g>` } },
+  { params: { image: "logo" }, props: icon(1024) },
+  { params: { image: "apple-touch-icon" }, props: icon(180) },
 ];
 
 export const GET: APIRoute<InferGetStaticPropsType<typeof getStaticPaths>> = async ({ props: { width, height, art } }) => {

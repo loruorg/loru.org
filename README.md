@@ -1,14 +1,14 @@
 # loru.org
 
-[loru.org](https://loru.org) draws the work on every [loru](https://github.com/loruorg) project as one river. Each project is a stream, and the stream is wide in the weeks with many commits. A second view shows the stars.
+[loru.org](https://loru.org) shows every commit to a [loru](https://github.com/loruorg) project as one dot in a flower. Point at a project and its dots gather in the middle.
 
-A GitHub Action reads the repositories every day, saves the numbers in [`src/activity.json`](src/activity.json) and [`src/stars.json`](src/stars.json), and deploys the site.
+A GitHub Action reads the repositories every day, saves the numbers in [`src/activity.json`](src/activity.json) and deploys the site.
 
 ## Add a project
 
 Make the repository public and set its description and website on GitHub. The next daily run adds it. To see it at once, start the Deploy workflow by hand.
 
-A repository with no website, or with loru.org as its website, does not appear.
+The website must be a domain, such as `https://mcpd.sh`. A repository that links to a page of that domain, such as a plugin, counts as a part of the project.
 
 ## Run it
 
