@@ -21,10 +21,14 @@ const figureRules = projects
 >
   <main>
     <section class="hero" aria-labelledby="title">
-      <a class="org" href={org}>github.com/loruorg</a>
+      <div class="bar">
+        <button type="button" data-loop-button aria-label="Pause or play the animation" hidden>Pause</button>
+        <a href={org}>github.com/loruorg</a>
+      </div>
       <svg class="figure" viewBox="0 0 400 400" aria-hidden="true">
         <Pieces at={poses(L)} />
       </svg>
+      <canvas data-loop aria-hidden="true"></canvas>
       <h1 id="title">Library <br />of Open <br />Reusable <br />Utilities</h1>
       <nav aria-label="Projects">
         <ul>
@@ -60,7 +64,13 @@ const figureRules = projects
   <style is:inline set:html={figureRules}></style>
   <script>
     import { mountCopy } from "../copy";
+    import { mountLoop } from "../play";
     const status = document.querySelector<HTMLElement>("#status");
     if (status) mountCopy(status);
+
+    const hero = document.querySelector<HTMLElement>(".hero");
+    const canvas = document.querySelector<HTMLCanvasElement>("[data-loop]");
+    const button = document.querySelector<HTMLButtonElement>("[data-loop-button]");
+    if (hero && canvas && button) mountLoop({ hero, canvas, button });
   </script>
 </Base>

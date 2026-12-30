@@ -68,13 +68,14 @@ Golos Text for all text, in 400 and 600. Geist Mono for commands only. Letter-sp
 
 ## Motion
 
-Only the pieces move. CSS does all of it.
+Only the pieces move. CSS does all of it, except for the loop.
 
 - Load: the pieces of the L close up once, with a small overshoot.
+- Loop (`src/loop.ts`, drawn by `src/play.ts`): each piece splits into four, twice, from the open corner outwards. Then the view moves into the grey piece at that corner until it is as large as the L, and it splits into the mark. The first and last frames are the mark. The outline of the L never moves, so the name stays clear. The visitor can pause it. It stops off screen and in a hidden tab. The banner of the GitHub profile has the same loop as an SVG.
 - A project in the list (hover or keyboard focus): the L becomes the figure of that project. The title is blended with "difference", so it stays readable over the pieces.
 - Scroll: each figure starts as the L and takes its shape while it comes into view. A browser without scroll timelines shows the finished figure.
 - A name in the project section (hover or keyboard focus): its figure goes back to the L.
-- Reduced motion: every figure is still and finished.
+- Reduced motion: no loop, and every figure is still and finished.
 
 ## Copy
 

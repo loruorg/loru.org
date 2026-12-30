@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { create, type Font } from "fontkit";
 import sharp from "sharp";
+import { DURATION, frame, type Outline } from "../src/loop.ts";
 import { cssTransform, L, PIECE, PIECE_SMALL, poses, size, svgTransform, UNIT, type Figure, type Pose } from "../src/figures.ts";
 import { org, projects, tagline, type Project } from "../src/projects.ts";
 
@@ -61,14 +62,82 @@ const ground = (width: number, height: number): string => `<rect width="${width}
 
 const png = (source: string): Promise<Buffer> => sharp(Buffer.from(source)).png({ compressionLevel: 9 }).toBuffer();
 
-/** The L with the name in its open corner. The capitals start at the top edge of the L. */
-function lockup(x: number, y: number, unit: number, theme: Theme): string {
+/** The name in the open corner of an L. The capitals start at the top edge of the L. */
+function nameplate(x: number, y: number, unit: number, theme: Theme): string {
   const px = unit * 0.51;
   const top = y + unit * 0.025 + (SEMIBOLD.capHeight / SEMIBOLD.unitsPerEm) * px;
   const lines = ["Library", "of Open", "Reusable", "Utilities"];
+  return lines.map((line, i) => text(line, x + unit * 2.1, top + i * px * 1.02, px, SEMIBOLD, theme.ink)).join("");
+}
+
+const lockup = (x: number, y: number, unit: number, theme: Theme): string =>
+  place(L, x, y, unit, theme) + nameplate(x, y, unit, theme);
+
+const FRAMES_PER_SECOND = 30;
+/** The number of fill colours between ink and grey. */
+const TONES = 5;
+/** Whole numbers keep the file small: 400 of them to a unit of the mark. */
+const GRAIN = 400;
+
+/** An outline of straight edges along the axes and round corners, as a relative path. */
+function trace(outline: Outline): string {
+  const grain = (n: number): number => Math.round(n * GRAIN);
+  let [x, y] = [0, 0];
+  const step = (toX: number, toY: number): string => {
+    const [dx, dy] = [toX - x, toY - y];
+    [x, y] = [toX, toY];
+    return `${dx} ${dy}`.replace(" -", "-");
+  };
+  const corners = outline.map(([corner, radius], i) => {
+    const towards = (to: readonly [number, number]): [number, number] => {
+      const length = Math.hypot(to[0] - corner[0], to[1] - corner[1]) || 1;
+      return [corner[0] + ((to[0] - corner[0]) / length) * radius, corner[1] + ((to[1] - corner[1]) / length) * radius];
+    };
+    const enter = towards(outline.at(i - 1)![0]).map(grain) as [number, number];
+    const leave = towards(outline[(i + 1) % outline.length]![0]).map(grain) as [number, number];
+    const line = i === 0 ? `M${enter.join(" ")}` : `l${step(...enter)}`;
+    if (i === 0) [x, y] = enter;
+    const [fromX, fromY] = [x, y];
+    const control = `${grain(corner[0]) - fromX} ${grain(corner[1]) - fromY}`.replace(" -", "-");
+    return `${line}q${control} ${step(...leave)}`;
+  });
+  return `${corners.join("")}z`;
+}
+
+/** The loop of the mark as an SVG animation. Every frame is one path for each colour. */
+function loop(unit: number, theme: Theme): string {
+  const everything = `M${-3 * GRAIN} ${-3 * GRAIN}h${6 * GRAIN}v${6 * GRAIN}h${-6 * GRAIN}z`;
+  const frames: { at: number; clip: string; tones: string[] }[] = [];
+  const count = Math.round(DURATION * FRAMES_PER_SECOND);
+  for (let i = 0; i < count; i++) {
+    const { shapes, clip } = frame((i / count) * DURATION);
+    const tones = Array.from({ length: TONES }, (_, tone) =>
+      shapes.filter((shape) => Math.round(shape.tone * (TONES - 1)) === tone).map((shape) => trace(shape.outline)).join(""),
+    );
+    const next = { at: i / count, clip: clip ? trace(clip) : everything, tones: tones.map((d) => d || "M0 0") };
+    const last = frames.at(-1);
+    if (!last || last.clip !== next.clip || last.tones.join() !== next.tones.join()) frames.push(next);
+  }
+  const times = frames.map(({ at }) => Number(at.toFixed(4))).join(";");
+  const animate = (values: readonly string[]): string =>
+    `<animate attributeName="d" calcMode="discrete" dur="${DURATION}s" repeatCount="indefinite" keyTimes="${times}" values="${values.join(";")}"/>`;
+  const mix = (tone: number): string => {
+    const [ink, grey] = [theme.ink, theme.grey].map((hex) => (hex.length === 4 ? hex.replace(/[^#]/g, "$&$&") : hex));
+    const channel = (i: number): number => {
+      const [a, b] = [ink!, grey!].map((hex) => Number.parseInt(hex.slice(i, i + 2), 16));
+      return Math.round(a! + ((b! - a!) * tone) / (TONES - 1));
+    };
+    return `rgb(${[1, 3, 5].map(channel).join(" ")})`;
+  };
+  const layers = Array.from({ length: TONES }, (_, tone) => {
+    const values = frames.map(({ tones }) => tones[tone]!);
+    return `<path fill="${mix(tone)}" d="${values[0]}">${animate(values)}</path>`;
+  });
   return (
-    place(L, x, y, unit, theme) +
-    lines.map((line, i) => text(line, x + unit * 2.1, top + i * px * 1.02, px, SEMIBOLD, theme.ink)).join("")
+    `<style>.still{display:none}@media(prefers-reduced-motion:reduce){.still{display:inline}.moving{display:none}}</style>` +
+    `<clipPath id="edge"><path d="${everything}">${animate(frames.map(({ clip }) => clip))}</path></clipPath>` +
+    `<g class="still">${place(L, 0, 0, unit, theme)}</g>` +
+    `<g class="moving" transform="translate(${2 * unit} ${2 * unit}) scale(${unit / GRAIN})"><g clip-path="url(#edge)">${layers.join("")}</g></g>`
   );
 }
 
@@ -133,7 +202,7 @@ async function profile(repo: string): Promise<void> {
   const images = join(folder, "images");
   await mkdir(images, { recursive: true });
   for (const [name, theme] of [["light", LIGHT], ["dark", DARK]] as const) {
-    await writeFile(join(images, `loru-${name}.svg`), svg(560, 400, lockup(0, 0, 100, theme), "Library of Open Reusable Utilities"));
+    await writeFile(join(images, `loru-${name}.svg`), svg(560, 400, loop(100, theme) + nameplate(0, 0, 100, theme), "Library of Open Reusable Utilities"));
     for (const project of projects) await writeFile(join(images, `${project.id}-${name}.svg`), tile(project, theme));
   }
   await writeFile(join(repo, "logo.png"), await png(icon(1024, 168)));
