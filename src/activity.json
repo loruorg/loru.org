@@ -72,8 +72,8 @@
      0,
      15,
      21,
-     3,
-     25,
+     6,
+     22,
      18,
      21,
      19,
@@ -226,7 +226,7 @@
    "source": "https://github.com/loruorg/turmite",
    "release": "v0.5.0",
    "total": {
-    "commits": 125,
+    "commits": 134,
     "stars": 1
    },
    "weekly": {
@@ -242,7 +242,7 @@
      0,
      0,
      1,
-     116
+     125
     ],
     "stars": [
      0,
@@ -308,7 +308,7 @@
    "source": "https://github.com/loruorg/bareapk",
    "release": null,
    "total": {
-    "commits": 267,
+    "commits": 283,
     "stars": 0
    },
    "weekly": {
@@ -324,7 +324,7 @@
      0,
      0,
      0,
-     267
+     283
     ],
     "stars": [
      0,

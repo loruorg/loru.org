@@ -1,7 +1,7 @@
 // Reads the public repositories of the organization and writes src/activity.json.
 // It uses the GitHub CLI, so it needs no token of its own.
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import type { Activity, Project } from "../src/activity";
 
 const ORG = "loruorg";
@@ -67,21 +67,21 @@ const commitTimes = (repo: string): number[] =>
       ).repository.defaultBranchRef.target.history,
   ).map((commit) => Date.parse(commit.committedDate));
 
-const starTimes = (repo: string): number[] =>
-  all((after) => {
-    const { edges, pageInfo } = query<{ repository: { stargazers: { edges: { starredAt: string }[] } & Omit<Page<never>, "nodes"> } }>(
-      `query($org: String!, $repo: String!, $after: String) { repository(owner: $org, name: $repo) {
-        stargazers(first: 100, after: $after) { ${PAGE} edges { starredAt } } } }`,
-      { org: ORG, repo, after },
-    ).repository.stargazers;
-    return { nodes: edges, pageInfo };
-  }).map((star) => Date.parse(star.starredAt));
+/** For each repository, the days when its star count changed. GitHub tells the workflow the count, but not the dates. */
+const starsFile = new URL("../src/stars.json", import.meta.url);
+const starLog = JSON.parse(readFileSync(starsFile, "utf8")) as Record<string, Record<string, number>>;
+
+function starCounts(repo: string, count: number): [time: number, count: number][] {
+  const days = (starLog[repo] ??= {});
+  if ((Object.values(days).at(-1) ?? 0) !== count) days[new Date(now).toISOString().slice(0, 10)] = count;
+  return Object.entries(days).map(([date, total]) => [Date.parse(date), total]);
+}
 
 // A project is a repository with a site of its own. Taps, buckets and this repository point to loru.org.
 const sources = repos.flatMap((repo) => {
   const site = repo.homepageUrl?.replace(/\/$/, "");
   if (!site || site === HOME || !repo.defaultBranchRef) return [];
-  return [{ repo, site, branch: repo.defaultBranchRef, commits: commitTimes(repo.name), stars: starTimes(repo.name) }];
+  return [{ repo, site, branch: repo.defaultBranchRef, commits: commitTimes(repo.name), stars: starCounts(repo.name, repo.stargazerCount) }];
 });
 if (sources.length === 0) throw new Error(`No repository of ${ORG} has a homepage. Set the homepage of each project on GitHub.`);
 
@@ -101,11 +101,12 @@ const activity: Activity = {
       total: { commits: branch.target.history.totalCount, stars: repo.stargazerCount },
       weekly: {
         commits: ends.map((end) => commits.filter((time) => time > end - WEEK && time <= end).length),
-        stars: ends.map((end) => stars.filter((time) => time <= end).length),
+        stars: ends.map((end) => stars.findLast(([time]) => time <= end)?.[1] ?? 0),
       },
     }),
   ),
 };
 
 writeFileSync(new URL("../src/activity.json", import.meta.url), `${JSON.stringify(activity, null, 1)}\n`);
+writeFileSync(starsFile, `${JSON.stringify(starLog, null, 1)}\n`);
 console.log(`${sources.length} projects, ${count} weeks`);
