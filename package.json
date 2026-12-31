@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "astro check && node scripts/check-tagline.ts",
     "update": "node scripts/update.ts"
   },
   "dependencies": {
